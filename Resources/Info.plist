@@ -15,9 +15,9 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.20.0</string>
+	<string>0.20.1</string>
 	<key>CFBundleVersion</key>
-	<string>42</string>
+	<string>43</string>
 	<key>InputMethodConnectionName</key>
 	<string>com.autozhuyin.inputmethod.AutoZhuyin_Connection</string>
 	<key>InputMethodServerControllerClass</key>

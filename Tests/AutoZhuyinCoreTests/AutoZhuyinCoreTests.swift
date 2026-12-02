@@ -1093,6 +1093,20 @@ final class RerankerTests: XCTestCase {
         XCTAssertEqual(r.status, .active)
     }
 
+    func testLearnedPickBeatsTheModel() {
+        // 吧 picked often at the end of sentences, but the model likes 對巴(西).
+        let e = engine(Reranker(mode: .standard, model: FakeLanguageModel(liked: "添")))
+        let syl = ZhuyinParser.parse(Array("wu0 ")).syllables.map(\.syllable)
+        e.classifier.history.record(syl, phrase: "天")
+        e.classifier.history.record(syl, phrase: "天")
+        XCTAssertEqual(type("wu0 \n", into: e), "添")      // picked twice: the model still decides
+        e.classifier.history.record(syl, phrase: "天")
+        XCTAssertEqual(type("wu0 \n", into: e), "天")      // three times: learned
+        e.classifier.history.record(syl, phrase: "添")
+        e.classifier.history.record(syl, phrase: "添")
+        XCTAssertEqual(type("wu0 \n", into: e), "添")      // picked the other one too: not sure any more
+    }
+
     func testOffAndLoadingUseTheLexicon() {
         let off = Reranker(mode: .off, model: FakeLanguageModel(liked: "添"))
         XCTAssertEqual(type("wu0 \n", into: engine(off)), "天")

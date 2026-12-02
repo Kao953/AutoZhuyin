@@ -809,6 +809,21 @@ class RerankerTests(unittest.TestCase):
         self.assertEqual(type_keys("wu0 \n", self.engine(r)), "添")
         self.assertEqual(r.status, ST_ACTIVE)
 
+    def test_learned_pick_beats_the_model(self):
+        # 吧 picked often at the end of sentences, but the model likes 對巴(西).
+        from autozhuyin.core.reranker import Reranker
+        e = self.engine(Reranker("standard", FakeLM("添")))
+        syl = [bopomofo.parse(list("wu0 ")).syllables[0].syllable]
+        h = e.classifier.history
+        h.record(syl, "天")
+        h.record(syl, "天")
+        self.assertEqual(type_keys("wu0 \n", e), "添")    # picked twice: the model still decides
+        h.record(syl, "天")
+        self.assertEqual(type_keys("wu0 \n", e), "天")    # three times: learned
+        h.record(syl, "添")
+        h.record(syl, "添")
+        self.assertEqual(type_keys("wu0 \n", e), "添")    # picked the other one too: not sure any more
+
     def test_off_and_loading_use_the_lexicon(self):
         from autozhuyin.core.reranker import Reranker, ST_LOADING, ST_OFF
         off = Reranker("off", FakeLM("添"))

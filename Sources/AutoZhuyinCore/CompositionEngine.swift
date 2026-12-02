@@ -265,9 +265,22 @@ public final class CompositionEngine {
         let fixedHere = (fixed[seg.range.lowerBound] ?? [:]).filter { $0.key.upperBound <= syl.count }
         if let reranker, let chosen = reranker.choose(converter, syl, fixed: fixedHere, context: rerankContext,
                                                       wait: committing ? Self.commitWait : 0) {
-            return (chosen, pending)
+            return (keepLearned(chosen, syl, fixed: fixedHere), pending)
         }
         return (converter.convert(syl, fixed: fixedHere), pending)
+    }
+
+    /// The reranked conversion with the phrases the user learned put back: where the plain
+    /// conversion (which puts picks first) has a learned phrase and the reranked one has
+    /// something else over the same syllables.
+    private func keepLearned(_ chosen: [ConvertedSegment], _ syl: [Syllable], fixed: [Range<Int>: String]) -> [ConvertedSegment] {
+        var learned: [Range<Int>: String] = [:]
+        for seg in converter.convert(syl, fixed: fixed)
+        where fixed[seg.range] == nil && classifier.history.isLearned(Array(syl[seg.range]), seg.text) {
+            learned[seg.range] = seg.text
+        }
+        guard !learned.isEmpty else { return chosen }
+        return chosen.map { ConvertedSegment(range: $0.range, text: learned[$0.range] ?? $0.text) }
     }
 
     private var rerankContext: String {

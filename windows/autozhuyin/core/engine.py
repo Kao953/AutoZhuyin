@@ -253,8 +253,19 @@ class CompositionEngine:
             chosen = self.reranker.choose(self.converter, syl, fx, self._rerank_context(),
                                           wait=self.COMMIT_WAIT if committing else 0)
             if chosen is not None:
-                return chosen, pending
+                return self._keep_learned(chosen, syl, fx), pending
         return self.converter.convert(syl, fx), pending
+
+    def _keep_learned(self, chosen, syl, fx):
+        """The reranked conversion with the phrases the user learned put back: where the
+        plain conversion (which puts picks first) has a learned phrase and the reranked one
+        has something else over the same syllables."""
+        history = self.classifier.history
+        learned = {r: t for r, t in self.converter.convert(syl, fx)
+                   if r not in fx and history.is_learned(syl[r[0]:r[1]], t)}
+        if not learned:
+            return chosen
+        return [(r, learned.get(r, t)) for r, t in chosen]
 
     def _rerank_context(self):
         return self._recent_text if self.now() - self._previous_time < self.context_window else ""

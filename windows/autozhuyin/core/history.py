@@ -53,6 +53,17 @@ class UserHistory:
         self.data = {}
         self.on_change(self.data)
 
+    LEARNED_COUNT = 3
+
+    def is_learned(self, syllables, phrase):
+        """A phrase picked often enough, and much more than anything else for the same
+        reading, that "AI 選字" may not replace it (the language model reads a sentence that
+        may go on, so it likes 對巴 for 對吧: 對巴西)."""
+        picked = self.data.get(self.key(syllables)) or {}
+        count = picked.get(phrase, [0])[0]
+        return count >= self.LEARNED_COUNT and all(
+            v[0] * 2 <= count for p, v in picked.items() if p != phrase)
+
     def adjust(self, syllables, entries):
         """Lexicon entries [(phrase, score)] with picked phrases moved to the top: just above
         the best entry, more so the more often they were picked. Returns a new list."""

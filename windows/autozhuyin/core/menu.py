@@ -5,10 +5,11 @@ from .reranker import MODES
 
 ID_AUTO_PAUSE, ID_STATUS, ID_CLEAR, ID_EDIT_PHRASES, ID_REQUIRE_TONES, ID_LARGE_MODEL = 2, 3, 4, 5, 6, 7
 ID_SHOW_EMOJI = 8
+ID_LEARNED_WORDS = 9
 ID_AI_MODE = {mode: 10 + i for i, mode in enumerate(MODES)}   # 10..13
 
 # What a command needs the shell to do besides changing a setting.
-EDIT_PHRASES, REQUIRE_TONES_CHANGED = "edit-phrases", "require-tones"
+EDIT_PHRASES, REQUIRE_TONES_CHANGED, LEARNED_WORDS = "edit-phrases", "require-tones", "learned-words"
 
 
 def items(ai):
@@ -24,6 +25,7 @@ def items(ai):
         {"text": "要打聲調才出字", "id": ID_REQUIRE_TONES, "checked": ai.require_tones},
         {"text": "候選字顯示符號與 emoji", "id": ID_SHOW_EMOJI, "checked": ai.show_emoji},
         {"text": "編輯自訂詞…", "id": ID_EDIT_PHRASES},
+        {"text": "學到的詞…", "id": ID_LEARNED_WORDS},
         {"text": "清除學習紀錄", "id": ID_CLEAR},
     ]
     return out
@@ -51,6 +53,8 @@ def run(ai, command_id, classifier):
         ai.set_show_emoji(not ai.show_emoji)
     elif command_id == ID_EDIT_PHRASES:
         return None, EDIT_PHRASES
+    elif command_id == ID_LEARNED_WORDS:
+        return None, LEARNED_WORDS
     elif command_id == ID_CLEAR:
         classifier.learned.clear()
         classifier.history.clear()

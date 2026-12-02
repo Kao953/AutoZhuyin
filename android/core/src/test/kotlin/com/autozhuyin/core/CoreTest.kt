@@ -773,6 +773,31 @@ class UserHistoryTests {
         assertEquals("越獄", typeKeys("m,4m4\n", e))
     }
 
+    @Test fun picksFadeAndCanBeRemoved() {
+        val h = UserHistory()
+        val tian = listOf(Bopomofo.parse(keysOf("wu0 ")).syllables[0].syllable)
+        val other = listOf(Bopomofo.parse(keysOf("m,4")).syllables[0].syllable)
+        h.record(tian, "添")
+        repeat(500) { h.record(other, "越") }
+        assertEquals(listOf("越", "添"), h.learned().map { it.phrase })   // half of 1 still counts
+        assertEquals(0.5, h.learned().last().count, 0.001)
+        h.record(other, "越")
+        assertEquals(listOf("越"), h.learned().map { it.phrase })         // faded away
+        assertTrue("ㄊㄧㄢ" !in h.data)
+        h.remove("ㄩㄝ", "越")
+        assertTrue(h.learned().isEmpty())
+    }
+
+    @Test fun fadedPickCountsAgainFromWhatIsLeft() {
+        val h = UserHistory()
+        val tian = listOf(Bopomofo.parse(keysOf("wu0 ")).syllables[0].syllable)
+        val other = listOf(Bopomofo.parse(keysOf("m,4")).syllables[0].syllable)
+        repeat(8) { h.record(tian, "添") }
+        repeat(1000) { h.record(other, "越") }
+        h.record(tian, "添")                                     // 8 → 2 after fading, +1
+        assertEquals(3, h.data["ㄊㄧㄢ"]!!["添"]!![0])
+    }
+
     @Test fun evictsLeastRecent() {
         val h = UserHistory()
         h.maxEntries = 2

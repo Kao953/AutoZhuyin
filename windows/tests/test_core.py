@@ -787,6 +787,55 @@ class UserHistoryTests(unittest.TestCase):
         h.record(syl, "越獄")
         self.assertEqual(type_keys("m,4m4\n", e), "越獄")
 
+    def test_picks_fade_and_can_be_removed(self):
+        h = UserHistory()
+        tian = [bopomofo.parse(list("wu0 ")).syllables[0].syllable]
+        other = [bopomofo.parse(list("m,4")).syllables[0].syllable]
+        h.record(tian, "添")
+        for _ in range(500):
+            h.record(other, "越")
+        self.assertEqual([p for _, p, _ in h.learned()], ["越", "添"])    # half of 1 still counts
+        self.assertAlmostEqual(h.learned()[-1][2], 0.5, places=3)
+        h.record(other, "越")
+        self.assertEqual([p for _, p, _ in h.learned()], ["越"])          # faded away
+        self.assertNotIn("ㄊㄧㄢ", h.data)
+        h.remove("ㄩㄝ", "越")
+        self.assertEqual(h.learned(), [])
+
+    def test_faded_pick_counts_again_from_what_is_left(self):
+        h = UserHistory()
+        tian = [bopomofo.parse(list("wu0 ")).syllables[0].syllable]
+        other = [bopomofo.parse(list("m,4")).syllables[0].syllable]
+        for _ in range(8):
+            h.record(tian, "添")
+        for _ in range(1000):
+            h.record(other, "越")
+        h.record(tian, "添")                                     # 8 → 2 after fading, +1
+        self.assertEqual(h.data["ㄊㄧㄢ"]["添"][0], 3)
+
+    def test_learned_words_file_forgets_deleted_lines(self):
+        import tempfile
+        from autozhuyin.core.learned_words import LearnedWordsFile
+        h = UserHistory()
+        tian = [bopomofo.parse(list("wu0 ")).syllables[0].syllable]
+        yueyu = [s.syllable for s in bopomofo.parse(list("m,4m4")).syllables]
+        h.record(tian, "添")
+        h.record(yueyu, "越獄")
+        with tempfile.TemporaryDirectory() as d:
+            f = LearnedWordsFile(os.path.join(d, "learned-words.txt"))
+            path = f.write(h)
+            with open(path, encoding="utf-8-sig") as fh:
+                text = fh.read()
+            self.assertIn("越獄\tㄩㄝ ㄩ\t1.0", text)
+            self.assertEqual(f.apply_if_changed(h), 0)          # not saved yet
+            h.record(tian, "田")                                 # picked after the list was made
+            with open(path, "w", encoding="utf-8-sig") as fh:
+                fh.write("\n".join(l for l in text.splitlines() if not l.startswith("添")))
+            os.utime(path, (time.time() + 5, time.time() + 5))
+            self.assertEqual(f.apply_if_changed(h), 1)
+            self.assertEqual(sorted(p for _, p, _ in h.learned()), ["田", "越獄"])
+            self.assertEqual(f.apply_if_changed(h), 0)
+
     def test_evicts_least_recent(self):
         h = UserHistory()
         h.max_entries = 2

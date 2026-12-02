@@ -85,6 +85,12 @@ enum Shared {
             forName: PhraseEditor.changedNotification, object: nil, queue: .main) { _ in
             loadUserPhrases(into: classifier.lexicon)
         }
+        // "學到的詞" forgot something: read the picks again.
+        DistributedNotificationCenter.default().addObserver(
+            forName: LearnedWordsController.changedNotification, object: nil, queue: .main) { _ in
+            guard let url = LearnedWordsController.fileURL else { return }
+            classifier.history.replace(UserHistory.load(from: url))
+        }
     }
 }
 

@@ -2,6 +2,7 @@ package com.autozhuyin.android
 
 import android.app.Activity
 import android.app.AlertDialog
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
@@ -86,6 +87,10 @@ class PhraseEditorActivity : Activity() {
             }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
             addView(message)
             addView(list, LinearLayout.LayoutParams(MATCH_PARENT, 0, 1f))
+            addView(Button(this@PhraseEditorActivity).apply {
+                text = "學到的詞…"
+                setOnClickListener { startActivity(Intent(this@PhraseEditorActivity, LearnedWordsActivity::class.java)) }
+            }, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
         }
         setContentView(column)
         reloadList()

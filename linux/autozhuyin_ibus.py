@@ -68,6 +68,7 @@ def reload_user_phrases():
     shared_classifier()
     if _phrases.reload_if_changed() is not None:
         shared_ai().reranker.clear_cache()
+    _reload_history_if_changed()
 
 
 def shared_ai():
@@ -110,14 +111,36 @@ def _save_learned(weights):
     _save_json(_LEARNED_FILE, weights)
 
 
+_history_mtime = None   # user-history.json as this process last wrote or read it
+
+
+def _file_mtime(path):
+    try:
+        return os.path.getmtime(path)
+    except OSError:
+        return None
+
+
 def _save_history(data):
+    global _history_mtime
     _save_json(_HISTORY_FILE, data)
+    _history_mtime = _file_mtime(_HISTORY_FILE)
+
+
+def _reload_history_if_changed():
+    """「學到的詞」in the editor forgot something: read the picks again."""
+    global _history_mtime
+    mtime = _file_mtime(_HISTORY_FILE)
+    if mtime != _history_mtime:
+        _history_mtime = mtime
+        shared_classifier().history.replace(_load_json(_HISTORY_FILE))
 
 
 def shared_classifier():
     """Loads the lexicon and English model once per process."""
-    global _classifier, _phrases
+    global _classifier, _phrases, _history_mtime
     if _classifier is None:
+        _history_mtime = _file_mtime(_HISTORY_FILE)
         lexicon = Lexicon.from_file(os.path.join(_DATA, "lexicon.txt"))
         lexicon.load_emoji(os.path.join(_DATA, "emoji.txt"))
         _phrases = UserPhrasesFile(_USER_PHRASES, lexicon)
@@ -355,7 +378,7 @@ class AutoZhuyinEngine(IBus.Engine):
         elif prop_name == "phrases":
             # A separate process, so the editor can be typed into with this engine.
             subprocess.Popen([sys.executable, os.path.join(HERE, "phrase_editor.py"), _USER_PHRASES,
-                              os.path.join(_DATA, "lexicon.txt")])
+                              os.path.join(_DATA, "lexicon.txt"), _HISTORY_FILE])
         elif prop_name == "clear":
             shared_classifier().learned.clear()
             shared_classifier().history.clear()

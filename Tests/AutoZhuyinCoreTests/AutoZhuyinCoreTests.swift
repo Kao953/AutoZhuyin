@@ -1026,6 +1026,31 @@ final class UserHistoryTests: XCTestCase {
         XCTAssertEqual(type("m,4m4\n", into: e), "越獄")
     }
 
+    func testPicksFadeAndCanBeRemoved() {
+        let h = UserHistory()
+        let tian = ZhuyinParser.parse(Array("wu0 ")).syllables.map(\.syllable)
+        let other = ZhuyinParser.parse(Array("m,4")).syllables.map(\.syllable)
+        h.record(tian, phrase: "添")
+        for _ in 0..<500 { h.record(other, phrase: "越") }
+        XCTAssertEqual(h.learned.map(\.phrase), ["越", "添"])          // half of 1 still counts
+        XCTAssertEqual(h.learned.last!.count, 0.5, accuracy: 0.001)
+        h.record(other, phrase: "越")
+        XCTAssertEqual(h.learned.map(\.phrase), ["越"])                // faded away
+        XCTAssertNil(h.data["ㄊㄧㄢ"])
+        h.remove(reading: "ㄩㄝ", phrase: "越")
+        XCTAssertTrue(h.learned.isEmpty)
+    }
+
+    func testFadedPickCountsAgainFromWhatIsLeft() {
+        let h = UserHistory()
+        let tian = ZhuyinParser.parse(Array("wu0 ")).syllables.map(\.syllable)
+        let other = ZhuyinParser.parse(Array("m,4")).syllables.map(\.syllable)
+        for _ in 0..<8 { h.record(tian, phrase: "添") }
+        for _ in 0..<1000 { h.record(other, phrase: "越") }
+        h.record(tian, phrase: "添")                                    // 8 → 2 after fading, +1
+        XCTAssertEqual(h.data["ㄊㄧㄢ"]?["添"]?.first, 3)
+    }
+
     func testEvictsLeastRecent() {
         let h = UserHistory()
         h.maxEntries = 2

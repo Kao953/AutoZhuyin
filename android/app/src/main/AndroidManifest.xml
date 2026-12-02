@@ -23,6 +23,11 @@
             android:exported="false"
             android:label="自訂詞" />
 
+        <activity
+            android:name=".LearnedWordsActivity"
+            android:exported="false"
+            android:label="學到的詞" />
+
         <service
             android:name=".AutoZhuyinService"
             android:exported="true"

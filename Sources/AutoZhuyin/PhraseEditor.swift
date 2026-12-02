@@ -90,6 +90,7 @@ final class PhraseEditorController: NSObject, NSApplicationDelegate, NSWindowDel
     private let table = NSTableView()
     /// The reading field holds what was filled in from the lexicon, not something typed.
     private var readingIsSuggested = false
+    private let learnedWords = LearnedWordsController()
 
     override init() {
         super.init()
@@ -140,6 +141,8 @@ final class PhraseEditorController: NSObject, NSApplicationDelegate, NSWindowDel
         removeButton.isEnabled = false
         let reveal = NSButton(title: "在 Finder 中顯示檔案", target: self, action: #selector(revealFile(_:)))
         reveal.bezelStyle = .rounded
+        let learned = NSButton(title: "學到的詞…", target: self, action: #selector(showLearnedWords(_:)))
+        learned.bezelStyle = .rounded
 
         message.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         message.textColor = .secondaryLabelColor
@@ -165,7 +168,7 @@ final class PhraseEditorController: NSObject, NSApplicationDelegate, NSWindowDel
         let inputRow = NSStackView(views: [phraseField, readingField, addButton])
         inputRow.spacing = 8
         phraseField.widthAnchor.constraint(equalToConstant: 150).isActive = true
-        let bottomRow = NSStackView(views: [removeButton, NSView(), reveal])
+        let bottomRow = NSStackView(views: [removeButton, NSView(), learned, reveal])
         let stack = NSStackView(views: [inputRow, message, scroll, bottomRow])
         stack.orientation = .vertical
         stack.alignment = .leading
@@ -252,6 +255,8 @@ final class PhraseEditorController: NSObject, NSApplicationDelegate, NSWindowDel
         table.deselectAll(nil)
         save()
     }
+
+    @objc private func showLearnedWords(_ sender: Any?) { learnedWords.show() }
 
     @objc private func revealFile(_ sender: Any?) {
         guard let url = PhraseEditor.fileURL else { return }

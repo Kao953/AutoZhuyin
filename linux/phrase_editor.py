@@ -4,8 +4,12 @@ window, run as its own process so it can be typed into with AutoZhuyin itself.
 Same behavior as the Mac editor (Sources/AutoZhuyin/PhraseEditor.swift): every change
 is saved to user-phrases.txt at once, and the engine reloads the file on the next focus.
 
-    phrase_editor.py <user-phrases.txt> <lexicon.txt>
+    phrase_editor.py <user-phrases.txt> <lexicon.txt> [<user-history.json>]
+
+With the history file, a 「學到的詞…」 button lists the learned picks so that one can be
+forgotten (the engine reads the file again on the next focus).
 """
+import json
 import os
 import sys
 
@@ -17,6 +21,7 @@ from gi.repository import GLib, Gtk  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
+from autozhuyin.core.history import UserHistory  # noqa: E402
 from autozhuyin.core.lexicon import Lexicon  # noqa: E402
 from autozhuyin.core.user_phrases import DEFAULT_SCORE, Entry, UserPhrases, problem, reading_from_typed  # noqa: E402
 
@@ -28,8 +33,80 @@ def spaced(reading):
     return reading.replace("-", " ")
 
 
+class LearnedWords(Gtk.Window):
+    """「學到的詞」: the picks in user-history.json, each one can be forgotten."""
+
+    NOTE = ("你選過的候選字，下次會排在前面。很久沒再選的會自動淡化：之後每選 500 次別的字，"
+            "次數減半，少於 0.5 次就忘記。選錯或不想要的詞可以在這裡忘記。")
+
+    def __init__(self, parent, path):
+        super().__init__(title="自動注音：學到的詞", transient_for=parent)
+        self.path = path
+        self.rows = []
+        self.set_default_size(460, 460)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin=16)
+        self.add(box)
+        note = Gtk.Label(label=self.NOTE, xalign=0, wrap=True)
+        box.pack_start(note, False, False, 0)
+
+        self.store = Gtk.ListStore(str, str, str)
+        self.view = Gtk.TreeView(model=self.store)
+        self.view.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
+        for column, title in enumerate(("詞", "注音", "次數")):
+            self.view.append_column(Gtk.TreeViewColumn(title, Gtk.CellRendererText(), text=column))
+        scroll = Gtk.ScrolledWindow(vexpand=True)
+        scroll.add(self.view)
+        box.pack_start(scroll, True, True, 0)
+
+        bottom = Gtk.Box(spacing=8)
+        self.remove_button = Gtk.Button(label="忘記這個詞", sensitive=False)
+        self.remove_button.connect("clicked", self.on_remove)
+        self.view.get_selection().connect(
+            "changed", lambda sel: self.remove_button.set_sensitive(sel.count_selected_rows() > 0))
+        self.summary = Gtk.Label(label="")
+        refresh = Gtk.Button(label="重新整理")
+        refresh.connect("clicked", lambda *_: self.reload())
+        bottom.pack_start(self.remove_button, False, False, 0)
+        bottom.pack_start(self.summary, False, False, 0)
+        bottom.pack_end(refresh, False, False, 0)
+        box.pack_start(bottom, False, False, 0)
+        self.reload()
+
+    def _load(self):
+        try:
+            with open(self.path, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            return {}
+
+    def reload(self):
+        """What is in the file now (the engine writes it after each pick)."""
+        self.rows = UserHistory(self._load()).learned()
+        self.store.clear()
+        for reading, phrase, count in self.rows:
+            self.store.append([phrase, spaced(reading), "%.1f" % count])
+        self.summary.set_text("共 %d 個" % len(self.rows))
+
+    def on_remove(self, *_):
+        _, paths = self.view.get_selection().get_selected_rows()
+        gone = [self.rows[p.get_indices()[0]] for p in paths]
+        saved = []
+        history = UserHistory(self._load(), saved.append)
+        for reading, phrase, _ in gone:
+            history.remove(reading, phrase)
+        if saved:
+            try:
+                tmp = self.path + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(saved[-1], f, ensure_ascii=False)
+                os.replace(tmp, self.path)
+            except OSError:
+                pass
+        self.reload()
+
+
 class PhraseEditor(Gtk.Window):
-    def __init__(self, path, lexicon_path):
+    def __init__(self, path, lexicon_path, history_path=None):
         super().__init__(title="自動注音：自訂詞")
         self.path = path
         self.lexicon = Lexicon.from_file(lexicon_path)
@@ -82,6 +159,12 @@ class PhraseEditor(Gtk.Window):
         folder.connect("clicked", self.on_open_folder)
         bottom.pack_start(self.remove_button, False, False, 0)
         bottom.pack_end(folder, False, False, 0)
+        self.history_path = history_path
+        self.learned_window = None
+        if history_path:
+            learned = Gtk.Button(label="學到的詞…")
+            learned.connect("clicked", self.on_learned)
+            bottom.pack_end(learned, False, False, 0)
         box.pack_start(bottom, False, False, 0)
 
         self.reload_view()
@@ -154,6 +237,15 @@ class PhraseEditor(Gtk.Window):
             self.phrases.remove(path)
         self.save()
 
+    def on_learned(self, *_):
+        if self.learned_window is None:
+            self.learned_window = LearnedWords(self, self.history_path)
+            self.learned_window.connect("destroy", lambda *_: setattr(self, "learned_window", None))
+        else:
+            self.learned_window.reload()
+        self.learned_window.show_all()
+        self.learned_window.present()
+
     def on_open_folder(self, *_):
         if not os.path.exists(self.path):
             self.save()
@@ -183,10 +275,10 @@ class PhraseEditor(Gtk.Window):
 
 
 def main(argv):
-    if len(argv) != 2:
+    if len(argv) not in (2, 3):
         print(__doc__, file=sys.stderr)
         return 2
-    window = PhraseEditor(argv[0], argv[1])
+    window = PhraseEditor(*argv)
     window.show_all()
     Gtk.main()
     return 0

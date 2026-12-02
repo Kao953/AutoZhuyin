@@ -31,6 +31,7 @@ from .core.engine import BACKSPACE, DOWN, ENTER, ESCAPE, LEFT, RIGHT, SHIFT_TAP,
 from .core import loading
 from .core.shift_tap import ShiftTapDetector
 from .core.user_phrases import UserPhrasesFile
+from .core.learned_words import LearnedWordsFile
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _DATA = os.path.join(_HERE, "data")
@@ -45,6 +46,7 @@ _classifier = None
 _ai = None
 _ai_lock = threading.Lock()
 _phrases = None   # UserPhrasesFile
+_learned_words = LearnedWordsFile(os.path.join(_USER_DIR, "learned-words.txt"))   # 「學到的詞…」
 _loaded = threading.Event()   # set when the background load (below) has finished
 _load_error = None
 
@@ -129,6 +131,7 @@ def _reload_user_phrases():
     bad = _phrases.reload_if_changed()
     if bad is not None:
         _shared_ai().reranker.clear_cache()
+    _learned_words.apply_if_changed(_classifier.history)   # lines deleted in 「學到的詞」
     return bad
 
 
@@ -237,6 +240,9 @@ class AutoZhuyinTextService(TextService):
         if action == menu.EDIT_PHRASES:
             # Opens in the default editor (Notepad); saved changes load on the next activation.
             os.startfile(_phrases.ensure_exists())
+        elif action == menu.LEARNED_WORDS:
+            # Opens in Notepad; deleted lines are forgotten on the next activation.
+            os.startfile(_learned_words.write(_shared_classifier().history))
         elif action == menu.REQUIRE_TONES_CHANGED:
             self.engine.require_tones = ai.require_tones
         if message:

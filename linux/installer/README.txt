@@ -74,7 +74,8 @@ install.sh 會詢問要不要下載（--large-model／--no-large-model 可以不
 
 個人資料（學習紀錄、自訂詞）在 ~/.config/autozhuyin/：
   learned.json        按 Tab 修正的學習紀錄
-  user-history.json   選字紀錄（選過的候選字）
+  user-history.json   選字紀錄（選過的候選字，很久沒再選會自動淡化；
+                      「編輯自訂詞…」視窗的「學到的詞…」可以單獨忘記）
   user-phrases.txt    自訂詞，一行一個，例如：ㄗˋ-ㄉㄨㄥˋ 自動 -1
                       （IBus 選單「設定」→「編輯自訂詞…」有編輯視窗，改了馬上生效）
 

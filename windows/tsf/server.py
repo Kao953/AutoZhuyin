@@ -39,6 +39,7 @@ from autozhuyin.core.engine import (BACKSPACE, DOWN, ENTER, ESCAPE, LEFT, RIGHT,
 from autozhuyin.core import loading, menu  # noqa: E402
 from autozhuyin.core.history import UserHistory  # noqa: E402
 from autozhuyin.core.user_phrases import UserPhrasesFile  # noqa: E402
+from autozhuyin.core.learned_words import LearnedWordsFile  # noqa: E402
 
 DATA = os.path.join(HERE, "autozhuyin", "data")
 USER_DIR = os.path.join(os.environ.get("APPDATA", HERE), "AutoZhuyin")
@@ -86,10 +87,11 @@ class Session:
     """One text service instance (one app thread): its own composition engine. `ai` (the
     settings) and `phrases` (user-phrases.txt) are shared by all sessions."""
 
-    def __init__(self, classifier, ai=None, phrases=None):
+    def __init__(self, classifier, ai=None, phrases=None, learned_words=None):
         self.classifier = classifier
         self.ai = ai
         self.phrases = phrases
+        self.learned_words = learned_words   # LearnedWordsFile: 「學到的詞…」
         self.engine = CompositionEngine(classifier)
         self.engine.reranker = ai.reranker if ai else None
 
@@ -157,6 +159,8 @@ class Session:
         if action == menu.EDIT_PHRASES and self.phrases is not None:
             # From this process: the app the DLL runs in may not be allowed to start programs.
             os.startfile(self.phrases.ensure_exists())
+        elif action == menu.LEARNED_WORDS and self.learned_words is not None:
+            os.startfile(self.learned_words.write(self.classifier.history))
         return "handled=1\nmessage=" + _escape(message or "")
 
     def _reply(self, handled, commit):
@@ -260,16 +264,18 @@ def serve():
     ai = AI(DATA, USER_DIR)
     # Hand edits to user-phrases.txt apply from the next key (a stat per key is cheap).
     phrases = UserPhrasesFile(os.path.join(USER_DIR, "user-phrases.txt"), classifier.lexicon)
+    learned_words = LearnedWordsFile(os.path.join(USER_DIR, "learned-words.txt"))
     lock = threading.Lock()
 
     def run(conn):
-        session = Session(classifier, ai, phrases)
+        session = Session(classifier, ai, phrases, learned_words)
         try:
             while True:
                 message = conn.recv_bytes().decode("utf-8")
                 with lock:
                     if phrases.reload_if_changed() is not None:
                         ai.reranker.clear_cache()
+                    learned_words.apply_if_changed(classifier.history)   # lines deleted in Notepad
                     reply = session.request(message)
                 conn.send_bytes(reply.encode("utf-8"))
         except (EOFError, OSError):

@@ -169,7 +169,10 @@ class Converter(val lexicon: Lexicon, val history: UserHistory? = null) {
     private fun entries(syllables: List<Syllable>): List<Entry> {
         if (requireTones && syllables.any { it.tone == null }) return emptyList()
         val e = lexicon.entries(syllables)
-        return history?.adjust(syllables, e) ?: e
+        val h = history ?: return e
+        val floor = if (syllables.size > 1 && h.hasPicks(syllables))
+            syllables.sumOf { entries(listOf(it)).firstOrNull()?.score ?: UNKNOWN_SCORE } else null
+        return h.adjust(syllables, e, floor)
     }
 
     private fun options(syllables: List<Syllable>, i: Int, j: Int, fixed: Map<Span, String>): List<Entry> {

@@ -776,6 +776,17 @@ class UserHistoryTests(unittest.TestCase):
         h.clear()
         self.assertEqual(h.data, {})
 
+    def test_picked_phrase_beats_picked_characters(self):
+        # 諭 picked once for a name, then 越獄 picked: 越獄 stays a phrase.
+        h = UserHistory()
+        e = CompositionEngine(Classifier(LEX, ENG, weights=WEIGHTS, history=h))
+        syl = [s.syllable for s in bopomofo.parse(list("m,4m4")).syllables]
+        h.record([syl[0]], "越")
+        h.record([syl[1]], "諭")
+        self.assertEqual(type_keys("m,4m4\n", e), "越諭")
+        h.record(syl, "越獄")
+        self.assertEqual(type_keys("m,4m4\n", e), "越獄")
+
     def test_evicts_least_recent(self):
         h = UserHistory()
         h.max_entries = 2
@@ -823,6 +834,16 @@ class RerankerTests(unittest.TestCase):
         h.record(syl, "添")
         h.record(syl, "添")
         self.assertEqual(type_keys("wu0 \n", e), "添")    # picked the other one too: not sure any more
+
+    def test_learned_phrase_beats_the_model(self):
+        # A phrase is learned after two picks, even when the model cuts it up (月 + 域).
+        from autozhuyin.core.reranker import Reranker
+        e = self.engine(Reranker("standard", FakeLM("域")))
+        syl = [s.syllable for s in bopomofo.parse(list("m,4m4")).syllables]
+        e.classifier.history.record(syl, "越獄")
+        self.assertEqual(type_keys("m,4m4\n", e), "月域")
+        e.classifier.history.record(syl, "越獄")
+        self.assertEqual(type_keys("m,4m4\n", e), "越獄")
 
     def test_off_and_loading_use_the_lexicon(self):
         from autozhuyin.core.reranker import Reranker, ST_LOADING, ST_OFF

@@ -31,7 +31,9 @@ public struct Converter {
     private func entries(_ syllables: [Syllable]) -> [LexiconEntry] {
         if requireTones && syllables.contains(where: { $0.tone == nil }) { return [] }
         let e = lexicon.entries(for: syllables)
-        return history?.adjust(syllables, e) ?? e
+        guard let history else { return e }
+        return history.adjust(syllables, e, floor: syllables.count > 1 && history.hasPicks(syllables)
+            ? syllables.reduce(0) { $0 + (entries([$1]).first?.score ?? Converter.unknownScore) } : nil)
     }
 
     /// - Parameter fixed: user-chosen phrases by syllable range; they are always kept.

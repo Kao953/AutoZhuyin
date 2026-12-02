@@ -168,7 +168,12 @@ class Converter:
         if self.require_tones and any(s.tone is None for s in syllables):
             return []
         entries = self.lexicon.entries(syllables)
-        return self.history.adjust(syllables, entries) if self.history else entries
+        if not self.history:
+            return entries
+        floor = None
+        if len(syllables) > 1 and self.history.has_picks(syllables):
+            floor = sum((self._entries([s]) or [("", UNKNOWN_SCORE)])[0][1] for s in syllables)
+        return self.history.adjust(syllables, entries, floor)
 
     def _options(self, syllables, i, j, fixed):
         if (i, j) in fixed:

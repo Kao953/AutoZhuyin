@@ -761,6 +761,18 @@ class UserHistoryTests {
         assertTrue(h.data.isEmpty())
     }
 
+    @Test fun pickedPhraseBeatsPickedCharacters() {
+        // 諭 picked once for a name, then 越獄 picked: 越獄 stays a phrase.
+        val h = UserHistory()
+        val e = CompositionEngine(Classifier(LEX, ENG, weights = WEIGHTS, history = h))
+        val syl = Bopomofo.parse(keysOf("m,4m4")).syllables.map { it.syllable }
+        h.record(listOf(syl[0]), "越")
+        h.record(listOf(syl[1]), "諭")
+        assertEquals("越諭", typeKeys("m,4m4\n", e))
+        h.record(syl, "越獄")
+        assertEquals("越獄", typeKeys("m,4m4\n", e))
+    }
+
     @Test fun evictsLeastRecent() {
         val h = UserHistory()
         h.maxEntries = 2

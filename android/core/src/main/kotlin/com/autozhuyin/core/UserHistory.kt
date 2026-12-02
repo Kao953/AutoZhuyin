@@ -57,10 +57,16 @@ class UserHistory(data: Map<String, Map<String, IntArray>> = emptyMap(), var onC
     }
 
     /** Entries with picked phrases moved to the top: just above the best entry, more so the more often they were picked. */
-    fun adjust(syllables: List<Syllable>, entries: List<Entry>): List<Entry> {
+    fun hasPicks(syllables: List<Syllable>): Boolean = data.containsKey(key(syllables))
+
+    /**
+     * `floor`: the score of the same syllables one by one; a picked phrase also beats that
+     * (越獄 picked, 諭 picked for a name: still 越獄, not 越 + 諭).
+     */
+    fun adjust(syllables: List<Syllable>, entries: List<Entry>, floor: Double? = null): List<Entry> {
         val picked = data[key(syllables)]
         if (picked.isNullOrEmpty() || entries.isEmpty()) return entries
-        val top = entries[0].score
+        val top = if (floor == null) entries[0].score else maxOf(entries[0].score, floor)
         return entries.map { e ->
             val p = picked[e.phrase]
             if (p != null) Entry(e.phrase, maxOf(e.score, top + 0.01 + 0.1 * p[0])) else e

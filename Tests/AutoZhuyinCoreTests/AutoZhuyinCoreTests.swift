@@ -1013,6 +1013,19 @@ final class UserHistoryTests: XCTestCase {
         XCTAssertTrue(h.data.isEmpty)
     }
 
+    func testPickedPhraseBeatsPickedCharacters() {
+        // 諭 picked once for a name, then 越獄 picked: 越獄 stays a phrase.
+        let h = UserHistory()
+        let e = CompositionEngine(classifier: Classifier(lexicon: sharedLexicon, english: sharedEnglish,
+                                                         weights: sharedWeights, history: h))
+        let syl = ZhuyinParser.parse(Array("m,4m4")).syllables.map(\.syllable)
+        h.record([syl[0]], phrase: "越")
+        h.record([syl[1]], phrase: "諭")
+        XCTAssertEqual(type("m,4m4\n", into: e), "越諭")
+        h.record(syl, phrase: "越獄")
+        XCTAssertEqual(type("m,4m4\n", into: e), "越獄")
+    }
+
     func testEvictsLeastRecent() {
         let h = UserHistory()
         h.maxEntries = 2
@@ -1105,6 +1118,16 @@ final class RerankerTests: XCTestCase {
         e.classifier.history.record(syl, phrase: "添")
         e.classifier.history.record(syl, phrase: "添")
         XCTAssertEqual(type("wu0 \n", into: e), "添")      // picked the other one too: not sure any more
+    }
+
+    func testLearnedPhraseBeatsTheModel() {
+        // A phrase is learned after two picks, even when the model cuts it up (月 + 域).
+        let e = engine(Reranker(mode: .standard, model: FakeLanguageModel(liked: "域")))
+        let syl = ZhuyinParser.parse(Array("m,4m4")).syllables.map(\.syllable)
+        e.classifier.history.record(syl, phrase: "越獄")
+        XCTAssertEqual(type("m,4m4\n", into: e), "月域")
+        e.classifier.history.record(syl, phrase: "越獄")
+        XCTAssertEqual(type("m,4m4\n", into: e), "越獄")
     }
 
     func testOffAndLoadingUseTheLexicon() {

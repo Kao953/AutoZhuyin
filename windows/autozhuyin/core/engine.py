@@ -259,13 +259,26 @@ class CompositionEngine:
     def _keep_learned(self, chosen, syl, fx):
         """The reranked conversion with the phrases the user learned put back: where the
         plain conversion (which puts picks first) has a learned phrase and the reranked one
-        has something else over the same syllables."""
+        has something else over the same syllables (cut the same way or into smaller
+        pieces: 遺跡 learned, 一 + 機 reranked)."""
         history = self.classifier.history
         learned = {r: t for r, t in self.converter.convert(syl, fx)
                    if r not in fx and history.is_learned(syl[r[0]:r[1]], t)}
         if not learned:
             return chosen
-        return [(r, learned.get(r, t)) for r, t in chosen]
+        by_start = {r[0]: (r, t) for r, t in learned.items()}
+        out, i = [], 0
+        while i < len(chosen):
+            r, t = chosen[i]
+            hit = by_start.get(r[0])
+            ends = [k for k in range(i, len(chosen)) if hit and chosen[k][0][1] == hit[0][1]]
+            if ends:
+                out.append(hit)
+                i = ends[0] + 1
+            else:
+                out.append((r, t))
+                i += 1
+        return out
 
     def _rerank_context(self):
         return self._recent_text if self.now() - self._previous_time < self.context_window else ""

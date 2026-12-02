@@ -63,20 +63,26 @@ public final class UserHistory {
         onChange(data)
     }
 
-    /// A phrase picked often enough, and much more than anything else for the same reading,
+    /// A phrase picked often enough (3 times; a phrase of two or more syllables, a deliberate
+    /// pick, twice), and much more than anything else for the same reading,
     /// that "AI 選字" may not replace it (the language model reads a sentence that may go on,
     /// so it likes 對巴 for 對吧: 對巴西).
     public func isLearned(_ syllables: [Syllable], _ phrase: String) -> Bool {
         guard let picked = data[UserHistory.key(syllables)], let count = picked[phrase]?.first,
-              count >= UserHistory.learnedCount else { return false }
+              count >= (syllables.count > 1 ? 2 : UserHistory.learnedCount) else { return false }
         return picked.allSatisfy { $0.key == phrase || $0.value[0] * 2 <= count }
     }
     static let learnedCount = 3
 
+    func hasPicks(_ syllables: [Syllable]) -> Bool { data[UserHistory.key(syllables)] != nil }
+
     /// Lexicon entries with picked phrases moved to the top: just above the best entry,
-    /// more so the more often they were picked.
-    func adjust(_ syllables: [Syllable], _ entries: [LexiconEntry]) -> [LexiconEntry] {
-        guard let picked = data[UserHistory.key(syllables)], let top = entries.first?.score else { return entries }
+    /// more so the more often they were picked. `floor`: the score of the same syllables
+    /// one by one; a picked phrase also beats that (越獄 picked, 諭 picked for a name: still
+    /// 越獄, not 越 + 諭).
+    func adjust(_ syllables: [Syllable], _ entries: [LexiconEntry], floor: Double? = nil) -> [LexiconEntry] {
+        guard let picked = data[UserHistory.key(syllables)], let first = entries.first?.score else { return entries }
+        let top = max(first, floor ?? first)
         var out = entries.map { e -> LexiconEntry in
             guard let count = picked[e.phrase]?.first else { return e }
             return LexiconEntry(phrase: e.phrase, score: max(e.score, top + 0.01 + 0.1 * Double(count)))

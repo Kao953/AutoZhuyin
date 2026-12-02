@@ -272,7 +272,8 @@ public final class CompositionEngine {
 
     /// The reranked conversion with the phrases the user learned put back: where the plain
     /// conversion (which puts picks first) has a learned phrase and the reranked one has
-    /// something else over the same syllables.
+    /// something else over the same syllables (cut the same way or into smaller pieces:
+    /// 遺跡 learned, 一 + 機 reranked).
     private func keepLearned(_ chosen: [ConvertedSegment], _ syl: [Syllable], fixed: [Range<Int>: String]) -> [ConvertedSegment] {
         var learned: [Range<Int>: String] = [:]
         for seg in converter.convert(syl, fixed: fixed)
@@ -280,7 +281,20 @@ public final class CompositionEngine {
             learned[seg.range] = seg.text
         }
         guard !learned.isEmpty else { return chosen }
-        return chosen.map { ConvertedSegment(range: $0.range, text: learned[$0.range] ?? $0.text) }
+        var out: [ConvertedSegment] = []
+        var i = 0
+        while i < chosen.count {
+            let start = chosen[i].range.lowerBound
+            if let (range, text) = learned.first(where: { $0.key.lowerBound == start }),
+               let last = chosen[i...].firstIndex(where: { $0.range.upperBound == range.upperBound }) {
+                out.append(ConvertedSegment(range: range, text: text))
+                i = last + 1
+            } else {
+                out.append(chosen[i])
+                i += 1
+            }
+        }
+        return out
     }
 
     private var rerankContext: String {

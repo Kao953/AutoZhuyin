@@ -56,21 +56,28 @@ class UserHistory:
     LEARNED_COUNT = 3
 
     def is_learned(self, syllables, phrase):
-        """A phrase picked often enough, and much more than anything else for the same
+        """A phrase picked often enough (3 times; a phrase of two or more syllables, a
+        deliberate pick, twice), and much more than anything else for the same
         reading, that "AI 選字" may not replace it (the language model reads a sentence that
         may go on, so it likes 對巴 for 對吧: 對巴西)."""
         picked = self.data.get(self.key(syllables)) or {}
         count = picked.get(phrase, [0])[0]
-        return count >= self.LEARNED_COUNT and all(
+        need = 2 if len(syllables) > 1 else self.LEARNED_COUNT
+        return count >= need and all(
             v[0] * 2 <= count for p, v in picked.items() if p != phrase)
 
-    def adjust(self, syllables, entries):
+    def has_picks(self, syllables):
+        return self.key(syllables) in self.data
+
+    def adjust(self, syllables, entries, floor=None):
         """Lexicon entries [(phrase, score)] with picked phrases moved to the top: just above
-        the best entry, more so the more often they were picked. Returns a new list."""
+        the best entry, more so the more often they were picked. `floor`: the score of the
+        same syllables one by one; a picked phrase also beats that (越獄 picked, 諭 picked
+        for a name: still 越獄, not 越 + 諭). Returns a new list."""
         picked = self.data.get(self.key(syllables))
         if not picked or not entries:
             return entries
-        top = entries[0][1]
+        top = entries[0][1] if floor is None else max(entries[0][1], floor)
         out = [(p, max(s, top + 0.01 + 0.1 * picked[p][0]) if p in picked else s) for p, s in entries]
         out.sort(key=lambda e: -e[1])
         return out

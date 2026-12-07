@@ -35,6 +35,22 @@ PUNCT_VARIANTS = {
 }
 
 
+def mode_of_text(text):
+    """Chinese or English, from the last letter or character of `text` (spaces and ASCII
+    punctuation skipped); None at the start of a line or after anything else."""
+    for ch in reversed(text):
+        v = ord(ch)
+        if (0x3400 <= v <= 0x9FFF or 0xF900 <= v <= 0xFAFF or 0x20000 <= v <= 0x3FFFF
+                or 0x3000 <= v <= 0x303F or 0x3100 <= v <= 0x312F or 0xFF00 <= v <= 0xFFEF):
+            return ZHUYIN
+        if v < 128 and ch.isalnum():
+            return LITERAL
+        if v < 128 or ch.isspace():
+            continue
+        return None
+    return None
+
+
 def punct_choices(key):
     """Everything ↓ offers for a held punctuation key, the full-width default first."""
     default = FULLWIDTH[key]
@@ -1000,6 +1016,20 @@ class CompositionEngine:
             for (a, b), text in picks.items():
                 if b <= len(syl):
                     self.classifier.history.record(syl[a:b], text)
+
+    def set_text_before_caret(self, text):
+        """The app's text before the caret, read by the shell as a composition starts (a key
+        with nothing composed). It replaces what the engine remembers of its own commits,
+        which misses a click elsewhere, a pause, pasted text: the reranker reads it, and
+        whether it ends in Chinese or English sets the context (full-width punctuation,
+        Chinese or English for the first word). Empty (unknown) is ignored."""
+        if (self.keys or self.held is not None or self.punct is not None
+                or self.english_mode or not text):
+            return
+        line = text.split("\n")[-1]
+        self._recent_text = line[-20:]
+        self._previous_mode = mode_of_text(line)
+        self._previous_time = self.now()
 
     def commit_all(self):
         self._last_commit = None

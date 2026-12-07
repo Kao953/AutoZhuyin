@@ -809,6 +809,19 @@ class UserHistoryTests {
 
 /** A Shift-punctuation typed with nothing composed waits for the next key; Tab switches it. */
 class HeldPunctuationTests {
+    @Test fun textBeforeCaretSetsTheContext() {
+        // Tapped into Chinese text, after a pause: punctuation is full-width from the first key.
+        for ((before, out) in listOf("" to "?", "我在寫程式" to "？", "你好，" to "？", "hello world" to "?",
+                                     "ok. " to "?", "程式\n" to "?")) {
+            val e = makeEngine()
+            e.setTextBeforeCaret(before)
+            assertEquals(out, typeKeys("?\n", e), before)
+        }
+        assertEquals(Mode.LITERAL, modeOfText("說 ok!"))
+        assertEquals(Mode.ZHUYIN, modeOfText("ok 「好」"))
+        assertEquals(null, modeOfText("😀"))
+    }
+
     @Test fun tabSwitches() {
         val e = makeEngine()
         assertEquals("", typeKeys("<", e))

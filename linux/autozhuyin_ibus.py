@@ -300,6 +300,12 @@ class AutoZhuyinEngine(IBus.Engine):
         if not self.engine.wants(key):
             self.engine.forget_last_commit()
             return False
+        # A new composition: what the app has before the caret is the context (the user may
+        # have clicked elsewhere or paused since our last commit).
+        if (len(key) == 1 and not self._busy() and not self.engine.punct
+                and self._caps & IBus.Capabilite.SURROUNDING_TEXT):
+            text, cursor, _ = self.get_surrounding_text()
+            self.engine.set_text_before_caret(text.get_text()[max(0, cursor - 20):cursor])
         handled, commit = self.engine.handle(key)
         self._update(commit)
         return handled

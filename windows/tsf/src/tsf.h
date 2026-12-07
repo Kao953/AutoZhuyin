@@ -196,6 +196,7 @@ private:
               bool readOnly = false);
     // The selection, if it is a caret right after `text`, widened to cover `text`.
     ITfRange* RangeBeforeCaret(TfEditCookie ec, ITfContext* ctx, const std::wstring& text);
+    void SendTextBeforeCaret(ITfContext* ctx);
     // Tab right after a commit: whether the committed text is still before the caret.
     bool CanFlip(ITfContext* ctx);
     void Flip(ITfContext* ctx);

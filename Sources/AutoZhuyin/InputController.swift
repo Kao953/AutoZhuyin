@@ -184,10 +184,23 @@ final class InputController: IMKInputController {
             client.insertText(text, replacementRange: range)
             return true
         }
+        // A new composition: what the app has before the caret is the context (the user may
+        // have clicked elsewhere or paused since our last commit).
+        if case .character = key, engine.markedPieces.isEmpty, let before = textBeforeCaret(in: client) {
+            engine.setTextBeforeCaret(before)
+        }
         let result = engine.handle(key)
         if let text = result.commit { commit(text, to: client) }
         updateComposition(client)
         return result.handled
+    }
+
+    /// Up to 20 UTF-16 units before the caret (or the selection); nil if the app doesn't say.
+    private func textBeforeCaret(in client: IMKTextInput) -> String? {
+        let caret = client.selectedRange()
+        guard caret.location != NSNotFound, caret.location > 0 else { return nil }
+        let start = max(0, caret.location - 20)
+        return client.attributedSubstring(from: NSRange(location: start, length: caret.location - start))?.string
     }
 
     private func keyInput(for event: NSEvent) -> KeyInput? {

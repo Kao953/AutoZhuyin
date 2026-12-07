@@ -7,7 +7,7 @@ connection per text service instance. Started at sign-in (Run key) or by the DLL
 Protocol, UTF-8, one message each way:
   request   op [TAB arg]
             test <key> | key <key> | testctrl <c> | ctrl <c> | shift | select <i> | commit | reset
-            | forget | flippable | flip | english | menu | command <id>
+            | forget | flippable | flip | english | menu | command <id> | context <text>
   reply     lines "name=value" (value with \\ and newlines escaped):
             handled, commit, preedit, cursor, cand (one per candidate on the page),
             candsel, english; for flippable: text; for menu: item (one per menu item,
@@ -18,7 +18,8 @@ asking), end the chance to flip the last commit. Tab right after a commit: the D
 "flippable", checks that text is right before the caret, then "flip" gives the
 replacement in "commit". "english" (the language bar button): English mode on/off,
 committing the composition first. "menu" / "command" are the settings menu (core/menu.py)
-of the language bar button.
+of the language bar button. "context": the app's text before the caret, sent by the DLL
+before the first key of a composition (core: set_text_before_caret).
 Keys: one character, or BS ENTER ESC TAB UP DOWN LEFT RIGHT.
 """
 import json
@@ -115,6 +116,9 @@ class Session:
             return "handled=0"
         if op == "flippable":
             return "text=" + _escape(e.flippable_text or "")
+        if op == "context":
+            e.set_text_before_caret(arg)
+            return "handled=1"
         if op == "testctrl":
             return "handled=%d" % (arg in (";", "'", ",", ".", "/"))
         if op == "key":

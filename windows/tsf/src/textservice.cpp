@@ -239,6 +239,7 @@ STDMETHODIMP TextService::OnKeyDown(ITfContext* ctx, WPARAM vk, LPARAM lp, BOOL*
     }
     std::string key = KeyName(vk);
     if (key.empty()) return S_OK;
+    if (!composition_ && key.size() == 1) SendTextBeforeCaret(ctx);
     EngineReply reply = engine_.Request("key", key);
     *eaten = reply.handled;
     Apply(ctx, reply);
@@ -374,6 +375,28 @@ ITfRange* TextService::RangeBeforeCaret(TfEditCookie ec, ITfContext* ctx, const 
     }
     sel.range->Release();
     return nullptr;
+}
+
+// A new composition: what the app has before the caret is the context (the user may have
+// clicked elsewhere or paused since our last commit). Up to 20 UTF-16 units, read-only;
+// an app that won't say sends nothing.
+void TextService::SendTextBeforeCaret(ITfContext* ctx) {
+    std::wstring text;
+    Edit(ctx, [&](TfEditCookie ec) {
+        TF_SELECTION sel;
+        ULONG n = 0;
+        if (FAILED(ctx->GetSelection(ec, TF_DEFAULT_SELECTION, 1, &sel, &n)) || n != 1) return;
+        LONG moved = 0;
+        wchar_t buf[20];
+        ULONG got = 0;
+        if (SUCCEEDED(sel.range->Collapse(ec, TF_ANCHOR_START)) &&
+            SUCCEEDED(sel.range->ShiftStart(ec, -20, &moved, nullptr)) && moved < 0 &&
+            SUCCEEDED(sel.range->GetText(ec, 0, buf, 20, &got))) {
+            text.assign(buf, got);
+        }
+        sel.range->Release();
+    }, false, true);
+    if (!text.empty()) engine_.Request("context", WideToUtf8(text));
 }
 
 bool TextService::CanFlip(ITfContext* ctx) {

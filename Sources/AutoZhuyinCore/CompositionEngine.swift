@@ -130,6 +130,35 @@ public final class CompositionEngine {
         self.converter = Converter(lexicon: classifier.lexicon, history: classifier.history)
     }
 
+    /// The app's text before the caret, read by the shell as a composition starts (a key
+    /// with nothing composed). It replaces what the engine remembers of its own commits,
+    /// which misses a click elsewhere, a pause, pasted text: the reranker reads it, and
+    /// whether it ends in Chinese or English sets the context (full-width punctuation,
+    /// Chinese or English for the first word). Empty (unknown) is ignored.
+    public func setTextBeforeCaret(_ text: String) {
+        guard keys.isEmpty, held == nil, pendingPunctuation == nil, !isEnglishMode, !text.isEmpty else { return }
+        let line = String(text.split(separator: "\n", omittingEmptySubsequences: false).last ?? "")
+        recentText = String(line.suffix(20))
+        previousMode = CompositionEngine.mode(endingText: line)
+        previousCommitTime = now()
+    }
+
+    /// Chinese or English, from the last letter or character of `text` (spaces and ASCII
+    /// punctuation skipped); nil at the start of a line or after anything else.
+    static func mode(endingText text: String) -> InputMode? {
+        for ch in text.reversed() {
+            guard let v = ch.unicodeScalars.first?.value else { continue }
+            if (0x3400...0x9FFF).contains(v) || (0xF900...0xFAFF).contains(v) || (0x20000...0x3FFFF).contains(v)
+                || (0x3000...0x303F).contains(v) || (0x3100...0x312F).contains(v) || (0xFF00...0xFFEF).contains(v) {
+                return .zhuyin
+            }
+            if ch.isASCII && (ch.isLetter || ch.isNumber) { return .literal }
+            if ch.isASCII || ch.isWhitespace { continue }
+            return nil
+        }
+        return nil
+    }
+
     // MARK: - Derived state
 
     private var context: InputMode? {

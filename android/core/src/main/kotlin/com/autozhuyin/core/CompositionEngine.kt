@@ -952,6 +952,20 @@ class CompositionEngine(
         }
     }
 
+    /**
+     * The app's text before the caret, read by the shell as a composition starts (a key with
+     * nothing composed). It replaces what the engine remembers of its own commits, which misses
+     * a tap elsewhere, a pause, pasted text: whether it ends in Chinese or English sets the
+     * context (full-width punctuation, Chinese or English for the first word). Empty is ignored.
+     */
+    fun setTextBeforeCaret(text: String) {
+        if (keys.isNotEmpty() || held != null || punct != null || englishMode || text.isEmpty()) return
+        val line = text.substringAfterLast('\n')
+        recentText = line.takeLast(20)
+        previousMode = modeOfText(line)
+        previousTime = now()
+    }
+
     fun commitAll(): String {
         lastCommit = null
         return commitHeld()
@@ -1042,4 +1056,19 @@ class CompositionEngine(
 
         private fun isAsciiLetter(s: String) = s.length == 1 && (s[0] in 'a'..'z' || s[0] in 'A'..'Z')
     }
+}
+
+/** Chinese or English, from the last letter or character of [text] (spaces and ASCII punctuation skipped). */
+internal fun modeOfText(text: String): Mode? {
+    var i = text.length
+    while (i > 0) {
+        val v = text.codePointBefore(i)
+        i -= Character.charCount(v)
+        if (v in 0x3400..0x9FFF || v in 0xF900..0xFAFF || v in 0x20000..0x3FFFF ||
+            v in 0x3000..0x303F || v in 0x3100..0x312F || v in 0xFF00..0xFFEF) return Mode.ZHUYIN
+        if (v < 128 && Character.isLetterOrDigit(v)) return Mode.LITERAL
+        if (v < 128 || Character.isWhitespace(v)) continue
+        return null
+    }
+    return null
 }

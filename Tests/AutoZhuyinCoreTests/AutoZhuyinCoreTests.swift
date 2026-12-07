@@ -825,6 +825,19 @@ final class HeldPunctuationTests: XCTestCase {
         return out
     }
 
+    func testTextBeforeCaretSetsTheContext() {
+        // Clicked into Chinese text, after a pause: punctuation is full-width from the first key.
+        for (before, out) in [("", "?"), ("我在寫程式", "？"), ("你好，", "？"), ("hello world", "?"),
+                              ("ok. ", "?"), ("程式\n", "?")] {
+            let e = makeEngine()
+            e.setTextBeforeCaret(before)
+            XCTAssertEqual(type("?\n", into: e), out, before)
+        }
+        XCTAssertEqual(CompositionEngine.mode(endingText: "說 ok!"), .literal)
+        XCTAssertEqual(CompositionEngine.mode(endingText: "ok 「好」"), .zhuyin)
+        XCTAssertNil(CompositionEngine.mode(endingText: "😀"))
+    }
+
     func testTabSwitches() {
         let e = makeEngine()
         XCTAssertEqual(type("<", into: e), "")
@@ -1153,6 +1166,18 @@ final class RerankerTests: XCTestCase {
         XCTAssertEqual(type("m,4m4\n", into: e), "月域")
         e.classifier.history.record(syl, phrase: "越獄")
         XCTAssertEqual(type("m,4m4\n", into: e), "越獄")
+    }
+
+    func testRerankReadsTheTextBeforeCaret() {
+        final class ContextModel: LanguageModel {
+            func logProb(_ text: String, context: String) -> Double {
+                context.hasSuffix("加") && text == "添" ? 0 : -50
+            }
+        }
+        let e = engine(Reranker(mode: .standard, model: ContextModel()))
+        XCTAssertEqual(type("wu0 \n", into: e), "天")
+        e.setTextBeforeCaret("請再加")
+        XCTAssertEqual(type("wu0 \n", into: e), "添")
     }
 
     func testOffAndLoadingUseTheLexicon() {

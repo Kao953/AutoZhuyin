@@ -254,6 +254,11 @@ class AutoZhuyinService : InputMethodService(), InputManager.InputDeviceListener
             e.forgetLastCommit()
             return false
         }
+        // A new composition: what the app has before the caret is the context (the user may
+        // have tapped elsewhere or paused since our last commit).
+        if (key.length == 1 && !e.isComposing) {
+            currentInputConnection?.getTextBeforeCursor(20, 0)?.let { e.setTextBeforeCaret(it.toString()) }
+        }
         val result = e.handle(key)
         update(result.commit)
         return result.handled

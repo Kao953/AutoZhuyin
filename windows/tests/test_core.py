@@ -626,6 +626,18 @@ def punct_choices_index(e, text):
 
 class HeldPunctuationTests(unittest.TestCase):
     """A Shift-punctuation typed with nothing composed waits for the next key; Tab switches it."""
+    def test_text_before_caret_sets_the_context(self):
+        # Clicked into Chinese text, after a pause: punctuation is full-width from the first key.
+        from autozhuyin.core.engine import mode_of_text
+        for before, out in [("", "?"), ("我在寫程式", "？"), ("你好，", "？"), ("hello world", "?"),
+                            ("ok. ", "?"), ("程式\n", "?")]:
+            e = make_engine()
+            e.set_text_before_caret(before)
+            self.assertEqual(type_keys("?\n", e), out, before)
+        self.assertEqual(mode_of_text("說 ok!"), LITERAL)
+        self.assertEqual(mode_of_text("ok 「好」"), ZHUYIN)
+        self.assertIsNone(mode_of_text("😀"))
+
     def test_tab_switches(self):
         e = make_engine()
         self.assertEqual(type_keys("<", e), "")
@@ -893,6 +905,18 @@ class RerankerTests(unittest.TestCase):
         self.assertEqual(type_keys("m,4m4\n", e), "月域")
         e.classifier.history.record(syl, "越獄")
         self.assertEqual(type_keys("m,4m4\n", e), "越獄")
+
+    def test_rerank_reads_the_text_before_caret(self):
+        from autozhuyin.core.reranker import Reranker
+
+        class ContextLM:
+            def log_probs(self, texts, context=""):
+                return [0.0 if context.endswith("加") and t == "添" else -50.0 for t in texts]
+
+        e = self.engine(Reranker("standard", ContextLM()))
+        self.assertEqual(type_keys("wu0 \n", e), "天")
+        e.set_text_before_caret("請再加")
+        self.assertEqual(type_keys("wu0 \n", e), "添")
 
     def test_off_and_loading_use_the_lexicon(self):
         from autozhuyin.core.reranker import Reranker, ST_LOADING, ST_OFF

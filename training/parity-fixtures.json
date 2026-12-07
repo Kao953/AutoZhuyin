@@ -936,13 +936,13 @@
 ]
 },
 {
-"keys": "ru3xu;6",
+"keys": "ru3",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-7,
+3,
 "zhuyin"
 ]
 ]
@@ -960,7 +960,7 @@
 ]
 },
 {
-"keys": "u.3",
+"keys": "y94",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -972,7 +972,7 @@
 ]
 },
 {
-"keys": "u.",
+"keys": "y9",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -1032,13 +1032,13 @@
 ]
 },
 {
-"keys": "el xk7",
+"keys": "el zp y3",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-6,
+8,
 "zhuyin"
 ]
 ]
@@ -1080,19 +1080,7 @@
 ]
 },
 {
-"keys": "5l32l4",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "5l32l",
+"keys": "5l 54",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -1104,50 +1092,134 @@
 ]
 },
 {
-"keys": "that",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-4,
-"literal"
-]
-]
-},
-{
-"keys": "t",
+"keys": "5l 5",
 "finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "ap6xj4release",
-"finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-6,
+4,
+"zhuyin"
+]
+]
+},
+{
+"keys": "5j4rm4z/ even",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+9,
 "zhuyin"
 ],
 [
-6,
+9,
 13,
 "literal"
 ]
 ]
 },
 {
-"keys": "ap6xj",
+"keys": "5j4rm4z/ e",
 "finishing": false,
-"previous": "zhuyin",
+"previous": null,
+"segments": [
+[
+0,
+10,
+"zhuyin"
+]
+]
+},
+{
+"keys": "j06g04yji4qup3",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+14,
+"zhuyin"
+]
+]
+},
+{
+"keys": "j0",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "long",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "l",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+1,
+"literal"
+]
+]
+},
+{
+"keys": "9143",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "91",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+2,
+"literal"
+]
+]
+},
+{
+"keys": "5j/ z/ 5/454",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "5j/ z",
+"finishing": false,
+"previous": "literal",
 "segments": [
 [
 0,
@@ -1157,9 +1229,9 @@
 ]
 },
 {
-"keys": "say",
+"keys": "ask",
 "finishing": true,
-"previous": "literal",
+"previous": null,
 "segments": [
 [
 0,
@@ -1169,132 +1241,171 @@
 ]
 },
 {
-"keys": "s",
+"keys": "as",
 "finishing": false,
-"previous": "literal",
+"previous": null,
 "segments": [
 [
 0,
-1,
+2,
 "literal"
 ]
 ]
 },
 {
-"keys": "cji4",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
-"zhuyin"
-]
-]
-},
-{
-"keys": "c",
+"keys": "m4dj/ 2j/4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-1,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "g45k4ek4fistular",
+"keys": "m4",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "into",
 "finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "in",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+2,
+"literal"
+]
+]
+},
+{
+"keys": "dogxj042k7ru03ru84",
+"finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-8,
+3,
+"literal"
+],
+[
+3,
+18,
+"zhuyin"
+]
+]
+},
+{
+"keys": "dogxj042k7ru",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
+"literal"
+],
+[
+3,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "xu;42; ej0 great",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+11,
 "zhuyin"
 ],
 [
-8,
+11,
 16,
 "literal"
 ]
 ]
 },
 {
-"keys": "g45k4e",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "c96u.3t;",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "c96",
+"keys": "xu;42; ej0 gre",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-3,
+11,
 "zhuyin"
-]
-]
-},
-{
-"keys": "ru6xup6g4",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
+],
 [
-0,
-9,
-"zhuyin"
-]
-]
-},
-{
-"keys": "ru6",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-3,
-"zhuyin"
-]
-]
-},
-{
-"keys": "code",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
+11,
+14,
 "literal"
 ]
 ]
 },
 {
-"keys": "co",
+"keys": "above",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+5,
+"literal"
+]
+]
+},
+{
+"keys": "abo",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
+"literal"
+]
+]
+},
+{
+"keys": "rup4u 1j42u7",
+"finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ru",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -1306,118 +1417,7 @@
 ]
 },
 {
-"keys": "gj zj6cjo6ck6best",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-13,
-"zhuyin"
-],
-[
-13,
-17,
-"literal"
-]
-]
-},
-{
-"keys": "gj zj6cj",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "w8 ek fm32. 1j6",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-15,
-"zhuyin"
-]
-]
-},
-{
-"keys": "w8 ek ",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "2. gk6ai7h93yk6whoru6cji4ru3",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-15,
-"zhuyin"
-],
-[
-15,
-18,
-"literal"
-],
-[
-18,
-28,
-"zhuyin"
-]
-]
-},
-{
-"keys": "2. gk6a",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "ru;",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-3,
-"zhuyin"
-]
-]
-},
-{
-"keys": "r",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-1,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vm,6",
+"keys": "vm,3",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -1441,7 +1441,7 @@
 ]
 },
 {
-"keys": "datat41u4fup 5/",
+"keys": "datat6vm4fup",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -1452,13 +1452,13 @@
 ],
 [
 4,
-15,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "datat41u",
+"keys": "datat6vm",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -1523,79 +1523,79 @@
 ]
 },
 {
-"keys": "284n0 g6e; fu;3",
+"keys": "5j/3n0 ru/ 104u,4e; ",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-15,
+20,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "284n0 g6e; fu;",
+"keys": "5j/3n0 ru",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-14,
+9,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "ji3c94",
+"keys": "hipparch",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+8,
+"literal"
+]
+]
+},
+{
+"keys": "hipparc",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+7,
+"literal"
+]
+]
+},
+{
+"keys": "through",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "ji3c9",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-5,
-"zhuyin"
-]
-]
-},
-{
-"keys": "t;6ej/ ",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
 7,
-"zhuyin"
+"literal"
 ]
 ]
 },
 {
-"keys": "t;",
+"keys": "th",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
 2,
-"zhuyin"
+"literal"
 ]
 ]
 },
 {
-"keys": "stenosisvup 2l4",
+"keys": "stenosisvup",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -1606,7 +1606,7 @@
 ],
 [
 8,
-15,
+11,
 "zhuyin"
 ]
 ]
@@ -1624,41 +1624,41 @@
 ]
 },
 {
-"keys": "xul6g/ b4magpieish",
+"keys": "xul6gj; m6magpieish",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-9,
+10,
 "zhuyin"
 ],
 [
-9,
-18,
+10,
+19,
 "literal"
 ]
 ]
 },
 {
-"keys": "xul6g/ b4mag",
+"keys": "xul6gj; m6ma",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-9,
+10,
 "zhuyin"
 ],
 [
-9,
+10,
 12,
 "literal"
 ]
 ]
 },
 {
-"keys": "a04zo u06littlej;4tp6rup4183",
+"keys": "a04zo u;6littlej;3tp6ai4183",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -1674,13 +1674,13 @@
 ],
 [
 15,
-28,
+27,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "a04zo u06littlej;4tp6",
+"keys": "a04zo u;6littlej;3tp6",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -1702,7 +1702,7 @@
 ]
 },
 {
-"keys": "u.3",
+"keys": "y94",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -1714,7 +1714,7 @@
 ]
 },
 {
-"keys": "u.",
+"keys": "y9",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -1726,7 +1726,7 @@
 ]
 },
 {
-"keys": "upfu6ru h0 q06",
+"keys": "upfu6w8 h.4ful3",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -1737,7 +1737,7 @@
 ],
 [
 2,
-14,
+15,
 "zhuyin"
 ]
 ]
@@ -1755,19 +1755,19 @@
 ]
 },
 {
-"keys": "1j4u4dk 2. cp3",
+"keys": "g4u4ek72. cp3",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-14,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "1j4u4dk 2. ",
+"keys": "g4u4ek72. c",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -1779,41 +1779,41 @@
 ]
 },
 {
-"keys": "53cl3againvu;4",
+"keys": "532u03againvu;3u/4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-5,
+6,
 "zhuyin"
 ],
 [
-5,
-10,
+6,
+11,
 "literal"
 ],
 [
-10,
-14,
+11,
+18,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "53cl",
+"keys": "532u03a",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "herxk75j4yji45k3xul4",
+"keys": "herxk75j45k7xul6wu0",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -1824,13 +1824,13 @@
 ],
 [
 3,
-20,
+19,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "herxk75j4yji",
+"keys": "herxk75j45k7",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -1847,7 +1847,7 @@
 ]
 },
 {
-"keys": "search284e942;3vu0 xu/4",
+"keys": "search284e942;3vu0 ",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -1858,84 +1858,84 @@
 ],
 [
 6,
-23,
+19,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "search284e942;3vu0 x",
+"keys": "s",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-6,
+1,
 "literal"
-],
-[
-6,
-20,
-"zhuyin"
 ]
 ]
 },
 {
-"keys": "2ji 284",
+"keys": "2ji au04wu3cat",
 "finishing": true,
-"previous": "zhuyin",
+"previous": null,
 "segments": [
 [
 0,
-7,
+11,
 "zhuyin"
+],
+[
+11,
+14,
+"literal"
 ]
 ]
 },
 {
-"keys": "2ji 2",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-5,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vu/62j/4xu4fm32u4-6c.4",
+"keys": "2ji au04w",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-22,
+9,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "vu/62j/",
+"keys": "buy",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"literal"
+]
+]
+},
+{
+"keys": "b",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-7,
-"zhuyin"
+1,
+"literal"
 ]
 ]
 },
 {
-"keys": "vul4eji3",
+"keys": "vul4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-8,
+4,
 "zhuyin"
 ]
 ]
@@ -2001,7 +2001,7 @@
 ]
 },
 {
-"keys": "erneup3rup4",
+"keys": "erneup3",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -2012,13 +2012,13 @@
 ],
 [
 4,
-11,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "erneup3r",
+"keys": "erne",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -2026,22 +2026,17 @@
 0,
 4,
 "literal"
-],
-[
-4,
-8,
-"zhuyin"
 ]
 ]
 },
 {
-"keys": "ru0 c.4",
+"keys": "ru0",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-7,
+3,
 "zhuyin"
 ]
 ]
@@ -2059,7 +2054,7 @@
 ]
 },
 {
-"keys": "youtube2l4m3",
+"keys": "youtube2l4m ",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -2088,19 +2083,19 @@
 ]
 },
 {
-"keys": "2u. 2l4gp au/6",
+"keys": "2ul4m6t6gp",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-14,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "2u. 2l4gp",
+"keys": "2ul4m6t6g",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -2136,19 +2131,19 @@
 ]
 },
 {
-"keys": "ru; 1042k7",
+"keys": "rup4bj4104z83",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-10,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "ru; 1042k",
+"keys": "rup4bj410",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -2184,19 +2179,19 @@
 ]
 },
 {
-"keys": "1j6ul4-4n0 g6",
+"keys": "1j6u4-4g62ji",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-13,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "1j6ul4-",
+"keys": "1j6u4-4",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -2208,7 +2203,7 @@
 ]
 },
 {
-"keys": "himjo65p 2jo4bp4",
+"keys": "himjo45p bp6m06",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -2219,13 +2214,13 @@
 ],
 [
 3,
-16,
+15,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "himjo65p 2jo",
+"keys": "himjo45p bp6",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -2242,25 +2237,25 @@
 ]
 },
 {
-"keys": "xu;3fu0 2ji",
+"keys": "xu;3ek7",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-11,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "xu;3f",
+"keys": "xu;",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-5,
+3,
 "zhuyin"
 ]
 ]
@@ -2338,7 +2333,7 @@
 ]
 },
 {
-"keys": "tj;6jo4vu/6vul",
+"keys": "tj; vu/62l4gj4",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
@@ -2350,7 +2345,7 @@
 ]
 },
 {
-"keys": "tj;6jo4vu/6",
+"keys": "tj; vu/62l4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -2362,19 +2357,19 @@
 ]
 },
 {
-"keys": "u41p3g.3ru",
+"keys": "u41832u04cj84",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-10,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "u41p3g.3r",
+"keys": "u41832u04",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -2410,7 +2405,7 @@
 ]
 },
 {
-"keys": "releaset;6eji6rmp",
+"keys": "releaset eji6ru4ej0 vu4",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -2421,7 +2416,7 @@
 ],
 [
 7,
-17,
+23,
 "zhuyin"
 ]
 ]
@@ -2439,7 +2434,7 @@
 ]
 },
 {
-"keys": "upu06u04u;6wu0",
+"keys": "upu06u04",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -2450,25 +2445,20 @@
 ],
 [
 2,
-14,
+8,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "upu06",
+"keys": "upu",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-2,
+3,
 "literal"
-],
-[
-2,
-5,
-"zhuyin"
 ]
 ]
 },
@@ -2521,7 +2511,7 @@
 ]
 },
 {
-"keys": "1i sj/4c04",
+"keys": "1i wj/ c04",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -2533,7 +2523,7 @@
 ]
 },
 {
-"keys": "1i sj/",
+"keys": "1i wj/",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -2545,25 +2535,25 @@
 ]
 },
 {
-"keys": "wj/6bp6w8",
+"keys": "wj/6g6w8",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-9,
+8,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "wj/6b",
+"keys": "wj/",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-5,
+3,
 "zhuyin"
 ]
 ]
@@ -2593,19 +2583,19 @@
 ]
 },
 {
-"keys": "1j4a031u3ej84",
+"keys": "1j4qu/62/31u3ej8",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-13,
+16,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "1j4a031u3",
+"keys": "1j4qu/62/",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -2617,7 +2607,7 @@
 ]
 },
 {
-"keys": "youtubecj/6t86ej/4g/ j03",
+"keys": "youtubecj/62k7ej/4wj/6j03",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -2628,13 +2618,13 @@
 ],
 [
 7,
-24,
+25,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "youtubecj/6t86ej/4g/ ",
+"keys": "youtubecj/62k7ej/4wj/",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -2651,110 +2641,33 @@
 ]
 },
 {
-"keys": "tj06m,4yjp jo6u83",
+"keys": "tj065;3yjp u8",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-17,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "t",
+"keys": "tj065;3yj",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-1,
-"zhuyin"
-]
-]
-},
-{
-"keys": "youau41j4",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"literal"
-],
-[
-3,
 9,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "yo",
-"finishing": false,
+"keys": "agnamed",
+"finishing": true,
 "previous": "literal",
-"segments": [
-[
-0,
-2,
-"literal"
-]
-]
-},
-{
-"keys": "5k4tjp fu. yji3g4",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-17,
-"zhuyin"
-]
-]
-},
-{
-"keys": "5k4tjp fu. yji3g",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-16,
-"zhuyin"
-]
-]
-},
-{
-"keys": "u6xm4hj/",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "u6xm4h",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "problem",
-"finishing": true,
-"previous": null,
 "segments": [
 [
 0,
@@ -2764,8 +2677,54 @@
 ]
 },
 {
-"keys": "pro",
+"keys": "agname",
 "finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+6,
+"literal"
+]
+]
+},
+{
+"keys": "au4update",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"zhuyin"
+],
+[
+3,
+9,
+"literal"
+]
+]
+},
+{
+"keys": "au4updat",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"zhuyin"
+],
+[
+3,
+8,
+"literal"
+]
+]
+},
+{
+"keys": "try",
+"finishing": true,
 "previous": null,
 "segments": [
 [
@@ -2776,67 +2735,19 @@
 ]
 },
 {
-"keys": "su6g8 ",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "su6g",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
-"zhuyin"
-]
-]
-},
-{
-"keys": "nj/4tj3m6t/6zp4",
+"keys": "tr",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-15,
-"zhuyin"
+2,
+"literal"
 ]
 ]
 },
 {
-"keys": "nj/",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-3,
-"zhuyin"
-]
-]
-},
-{
-"keys": "tj c93284bp6",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-12,
-"zhuyin"
-]
-]
-},
-{
-"keys": "tj c93284bp",
+"keys": "hjp6dj031j4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -2848,8 +2759,32 @@
 ]
 },
 {
-"keys": "g;4vu04",
+"keys": "hjp6dj031",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+9,
+"zhuyin"
+]
+]
+},
+{
+"keys": "xu3u4rmp ao3g8 wj/6",
 "finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+19,
+"zhuyin"
+]
+]
+},
+{
+"keys": "xu3u4rm",
+"finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
@@ -2860,154 +2795,43 @@
 ]
 },
 {
-"keys": "g;4v",
-"finishing": false,
+"keys": "vu6vu/4cjo41l4",
+"finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+14,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "wiggery",
+"keys": "vu6vu/4cjo41l",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+13,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ao6j06ao6xul3",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-7,
-"literal"
-]
-]
-},
-{
-"keys": "w",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "el su06ru6sameq/6u.3cjp4y94",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-10,
-"zhuyin"
-],
-[
-10,
-14,
-"literal"
-],
-[
-14,
-27,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "el ",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"zhuyin"
-]
-]
-},
-{
-"keys": "send",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-4,
-"literal"
-]
-]
-},
-{
-"keys": "sen",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"literal"
-]
-]
-},
-{
-"keys": "camevu84b4",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-4,
-"literal"
-],
-[
-4,
-10,
-"zhuyin"
-]
-]
-},
-{
-"keys": "cam",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"literal"
-]
-]
-},
-{
-"keys": "g/4rm3ru8 s86284",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-16,
-"zhuyin"
-]
-]
-},
-{
-"keys": "g/4rm3r",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "18 n4u n dl3",
+"keys": "ao6j06ao6xul",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -3019,77 +2843,36 @@
 ]
 },
 {
-"keys": "18 n",
+"keys": "50 m/41l3qu042u4When",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+16,
+"zhuyin"
+],
+[
+16,
+20,
+"literal"
+]
+]
+},
+{
+"keys": "50 m/41l3qu042u4",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-4,
+16,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "xu4qj31u04Their",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-10,
-"zhuyin"
-],
-[
-10,
-15,
-"literal"
-]
-]
-},
-{
-"keys": "xu4qj31u04The",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-10,
-"zhuyin"
-],
-[
-10,
-13,
-"literal"
-]
-]
-},
-{
-"keys": "xm4294",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "xm",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-2,
-"zhuyin"
-]
-]
-},
-{
-"keys": "rup bj/6ru,4ej0 m06",
+"keys": "ek4bp6fu4c.4nj/4294",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -3101,19 +2884,260 @@
 ]
 },
 {
-"keys": "rup bj/6ru,4ej",
+"keys": "ek4bp6fu4c",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-14,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "reconcede53tj y94h3q84",
+"keys": "2.4",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
+"zhuyin"
+]
+]
+},
+{
+"keys": "2.",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "3452",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "3",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+1,
+"literal"
+]
+]
+},
+{
+"keys": "xu.6gjo3vu6cl6t8 u4",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+19,
+"zhuyin"
+]
+]
+},
+{
+"keys": "xu.6",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"zhuyin"
+]
+]
+},
+{
+"keys": "vu84ru;4Jaun",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+8,
+"zhuyin"
+],
+[
+8,
+12,
+"literal"
+]
+]
+},
+{
+"keys": "vu84ru;4",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+8,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ej32u03294rup4last",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+14,
+"zhuyin"
+],
+[
+14,
+18,
+"literal"
+]
+]
+},
+{
+"keys": "ej32u03294r",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+11,
+"zhuyin"
+]
+]
+},
+{
+"keys": "zj6x04c.4iphone",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+9,
+"zhuyin"
+],
+[
+9,
+15,
+"literal"
+]
+]
+},
+{
+"keys": "zj6x04c",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+7,
+"zhuyin"
+]
+]
+},
+{
+"keys": "50",
+"finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "5",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+1,
+"zhuyin"
+]
+]
+},
+{
+"keys": "appsg31i6ej03204",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+],
+[
+4,
+16,
+"zhuyin"
+]
+]
+},
+{
+"keys": "appsg3",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+],
+[
+4,
+6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "u x03xul3b06ru0",
+"finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+15,
+"zhuyin"
+]
+]
+},
+{
+"keys": "u x03xu",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+7,
+"zhuyin"
+]
+]
+},
+{
+"keys": "pantatypeq84",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -3124,19 +3148,19 @@
 ],
 [
 9,
-22,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "recon",
+"keys": "pan",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-5,
+3,
 "literal"
 ]
 ]
@@ -3262,31 +3286,31 @@
 ]
 },
 {
-"keys": "54bj6ej/",
+"keys": "54vu6ej;3el4",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-8,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "54",
+"keys": "54vu",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-2,
+4,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "nowwj6ru/4xu;6g0 n4",
+"keys": "nowwj6w/65j4xu;6n3vu/6",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -3297,13 +3321,13 @@
 ],
 [
 3,
-19,
+22,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "nowwj6ru/4xu",
+"keys": "nowwj6w/65j4",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -3320,37 +3344,37 @@
 ]
 },
 {
-"keys": "vu/ fu6u u y94u/4m/4",
+"keys": "vu/ u g.3u/4",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-20,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vu/ fu6u u y9",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-13,
-"zhuyin"
-]
-]
-},
-{
-"keys": "ru04ejo yjo4",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
 12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "vu/ u g",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+7,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ru04ejo 2u/42k7",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+15,
 "zhuyin"
 ]
 ]
@@ -3368,25 +3392,25 @@
 ]
 },
 {
-"keys": "54vu 10 u86",
+"keys": "53vu",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-11,
+4,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "54vu 10 u",
+"keys": "53v",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-9,
+3,
 "zhuyin"
 ]
 ]
@@ -3503,25 +3527,25 @@
 ]
 },
 {
-"keys": "ej32j/ fu3cj/ a87",
+"keys": "ej3fu3a83a87",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-17,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "ej32j/ fu3cj/ a8",
+"keys": "ej3fu3a8",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-16,
+8,
 "zhuyin"
 ]
 ]
@@ -3551,33 +3575,9 @@
 ]
 },
 {
-"keys": "vu84jo u6",
+"keys": "vu84gjo3",
 "finishing": false,
 "previous": "zhuyin",
-"segments": [
-[
-0,
-9,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vu84j",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-5,
-"zhuyin"
-]
-]
-},
-{
-"keys": "dk3s06g/",
-"finishing": true,
-"previous": null,
 "segments": [
 [
 0,
@@ -3587,37 +3587,61 @@
 ]
 },
 {
-"keys": "dk3s",
+"keys": "vu8",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+3,
+"zhuyin"
+]
+]
+},
+{
+"keys": "cjo4s065/4",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+10,
+"zhuyin"
+]
+]
+},
+{
+"keys": "cjo4s06",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-4,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "wu3u62u/4cjo4",
+"keys": "wu3u6zp4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-13,
+8,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "wu3u",
+"keys": "wu",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+2,
 "zhuyin"
 ]
 ]
@@ -3647,111 +3671,67 @@
 ]
 },
 {
-"keys": "vu86w961o3fm so4w9",
+"keys": "vu7w961o3so41u04",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-18,
+16,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "vu86w",
+"keys": "vu7w961o3s",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-5,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "airru,42ul4",
+"keys": "ql41u35l4104xu3",
 "finishing": false,
-"previous": null,
+"previous": "zhuyin",
 "segments": [
 [
 0,
-3,
-"literal"
-],
-[
-3,
-11,
+15,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "airru,42",
+"keys": "ql41u35l4104",
 "finishing": false,
-"previous": null,
+"previous": "zhuyin",
 "segments": [
 [
 0,
-3,
-"literal"
-],
-[
-3,
-8,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "spriedfu4",
+"keys": "ru/4ru/4y4ru3",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-6,
-"literal"
-],
-[
-6,
-9,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "spriedfu",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-6,
-"literal"
-],
-[
-6,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "up m,4j06",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-9,
-"zhuyin"
-]
-]
-},
-{
-"keys": "up",
+"keys": "ru",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -3763,43 +3743,77 @@
 ]
 },
 {
-"keys": "rul4m6zo",
+"keys": "w94y3g4bp4Pleaseup u;6j06",
 "finishing": true,
-"previous": "zhuyin",
+"previous": null,
 "segments": [
 [
 0,
-8,
+10,
+"zhuyin"
+],
+[
+10,
+16,
+"literal"
+],
+[
+16,
+25,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "rul4",
+"keys": "w94",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"zhuyin"
+]
+]
+},
+{
+"keys": "rul3j;3eji45/4m6",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+16,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "u. u. ru042l4",
+"keys": "rul3j;3",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+7,
+"zhuyin"
+]
+]
+},
+{
+"keys": "u. 2u03ru04",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-13,
+11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "u. u. ",
+"keys": "u. 2u0",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -3883,25 +3897,25 @@
 ]
 },
 {
-"keys": "xu.4t/6zp4",
+"keys": "xu;4t/6",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-10,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "xu.4t/",
+"keys": "xu;",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-6,
+3,
 "zhuyin"
 ]
 ]
@@ -3936,29 +3950,29 @@
 ]
 },
 {
-"keys": "u g4ru45j/3cardona1o3",
+"keys": "u 5j/35j/ cardona1o 9 ",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-11,
+10,
 "zhuyin"
 ],
 [
-11,
-18,
+10,
+17,
 "literal"
 ],
 [
-18,
-21,
+17,
+22,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "u g4r",
+"keys": "u 5j/",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -4042,13 +4056,13 @@
 ]
 },
 {
-"keys": "wu/6y94",
+"keys": "wu/654",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-7,
+6,
 "zhuyin"
 ]
 ]
@@ -4114,31 +4128,31 @@
 ]
 },
 {
-"keys": "cj84h8",
+"keys": "cj86bp6h42/3",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-6,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "cj",
+"keys": "cj86",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-2,
+4,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "m65/4zj3",
+"keys": "m35.45/4",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
@@ -4150,7 +4164,7 @@
 ]
 },
 {
-"keys": "m6",
+"keys": "m3",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -4186,7 +4200,7 @@
 ]
 },
 {
-"keys": "up3m/4",
+"keys": "up3fu3",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -4234,13 +4248,13 @@
 ]
 },
 {
-"keys": "ru/4dj/",
+"keys": "ru/4",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-7,
+4,
 "zhuyin"
 ]
 ]
@@ -4258,31 +4272,43 @@
 ]
 },
 {
-"keys": "y3294ck61j41j6ej4",
+"keys": "y3ck61j6xjp4g4",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-17,
+14,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "y3294ck61",
+"keys": "y3ck6",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-9,
+5,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "u,3e.3",
+"keys": "u,31j6cjo4",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+10,
+"zhuyin"
+]
+]
+},
+{
+"keys": "u,31j6",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -4294,20 +4320,32 @@
 ]
 },
 {
-"keys": "u,3",
-"finishing": false,
+"keys": "al j;6au61u04vu;4",
+"finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-3,
+17,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "al61u04t03",
-"finishing": true,
+"keys": "al j;6au61u04v",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+14,
+"zhuyin"
+]
+]
+},
+{
+"keys": "g.42u qup6",
+"finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
@@ -4318,7 +4356,7 @@
 ]
 },
 {
-"keys": "al61u04",
+"keys": "g.42u q",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -4330,54 +4368,30 @@
 ]
 },
 {
-"keys": "g.4z/42u qu/6",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-13,
-"zhuyin"
-]
-]
-},
-{
-"keys": "g.4z/42",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "o gp 1j4u.6ru3apps",
+"keys": "p gp apps",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-14,
+5,
 "zhuyin"
 ],
 [
-14,
-18,
+5,
+9,
 "literal"
 ]
 ]
 },
 {
-"keys": "o gp 1j4u.6r",
+"keys": "p gp a",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-12,
+6,
 "zhuyin"
 ]
 ]
@@ -4407,13 +4421,13 @@
 ]
 },
 {
-"keys": "rup",
+"keys": "ru04g;",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-3,
+6,
 "zhuyin"
 ]
 ]
@@ -4479,24 +4493,24 @@
 ]
 },
 {
-"keys": "2. ao6u.3see",
+"keys": "2. ao6see",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-9,
+6,
 "zhuyin"
 ],
 [
+6,
 9,
-12,
 "literal"
 ]
 ]
 },
 {
-"keys": "2. ao6u",
+"keys": "2. ao6s",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -4556,25 +4570,25 @@
 ]
 },
 {
-"keys": "gji4g4m0 g6ru0 ",
+"keys": "gji gk6ak7m,4xu4g6ru84",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-15,
+22,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "gji4g4m0 g",
+"keys": "gji gk6ak7m,4xu4g6ru",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-10,
+20,
 "zhuyin"
 ]
 ]
@@ -4633,30 +4647,30 @@
 ]
 },
 {
-"keys": "zj 5j/4ru tk turn",
+"keys": "zj 5j/42k7turn",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-13,
+10,
 "zhuyin"
 ],
 [
-13,
-17,
+10,
+14,
 "literal"
 ]
 ]
 },
 {
-"keys": "zj 5j/4ru ",
+"keys": "zj 5j",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-10,
+5,
 "zhuyin"
 ]
 ]
@@ -4686,13 +4700,13 @@
 ]
 },
 {
-"keys": "m06fu4wj3t;3ru/ u/6",
+"keys": "m06fu4ru/ gp6u4u4",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-19,
+17,
 "zhuyin"
 ]
 ]
@@ -4710,7 +4724,7 @@
 ]
 },
 {
-"keys": "backcp3284u4",
+"keys": "backcp3u4",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -4721,7 +4735,7 @@
 ],
 [
 4,
-12,
+9,
 "zhuyin"
 ]
 ]
@@ -4763,351 +4777,192 @@
 ]
 },
 {
-"keys": "g4u04u wu0 2l4j03away",
+"keys": "g4u3u 2jo away",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-17,
-"zhuyin"
-],
-[
-17,
-21,
-"literal"
-]
-]
-},
-{
-"keys": "g4u0",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
-"zhuyin"
-]
-]
-},
-{
-"keys": "e94u4jp6",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "e94u4j",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "u03y.4herexj4e;35p4u,3u.32l4",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-6,
-"zhuyin"
-],
-[
-6,
 10,
-"literal"
+"zhuyin"
 ],
 [
 10,
-28,
-"zhuyin"
-]
-]
-},
-{
-"keys": "u03y.4h",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "hand",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-4,
+14,
 "literal"
 ]
 ]
 },
 {
-"keys": "h",
+"keys": "g4",
 "finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "if",
-"finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
 2,
-"literal"
+"zhuyin"
 ]
 ]
 },
 {
-"keys": "i",
+"keys": "e93vu,3u4u4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "z;4u/4vu/62j/42u04cj84man",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-22,
-"zhuyin"
-],
-[
-22,
-25,
-"literal"
-]
-]
-},
-{
-"keys": "z;4u/4vu/62j/42u0",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-17,
-"zhuyin"
-]
-]
-},
-{
-"keys": "boodledom",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-9,
-"literal"
-]
-]
-},
-{
-"keys": "boodled",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"literal"
-]
-]
-},
-{
-"keys": "xu06vu4vu;3ul4man",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-14,
-"zhuyin"
-],
-[
-14,
-17,
-"literal"
-]
-]
-},
-{
-"keys": "xu06vu4v",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "e04vu04",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "e04vu",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-5,
-"zhuyin"
-]
-]
-},
-{
-"keys": "Sprongs84g4",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-6,
-"literal"
-],
-[
-6,
 11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "Sprongs",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"literal"
-]
-]
-},
-{
-"keys": "carbene",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"literal"
-]
-]
-},
-{
-"keys": "c",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "50",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-2,
-"zhuyin"
-]
-]
-},
-{
-"keys": "5",
+"keys": "e93v",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-1,
+4,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "close",
+"keys": "tp6su06xu3u.6",
 "finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+13,
+"zhuyin"
+]
+]
+},
+{
+"keys": "tp6su06x",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+8,
+"zhuyin"
+]
+]
+},
+{
+"keys": "1o4fu/3jp45jp3yk6",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+17,
+"zhuyin"
+]
+]
+},
+{
+"keys": "1o4fu/3jp45j",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ru4t/6",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ru4",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"zhuyin"
+]
+]
+},
+{
+"keys": "how1j4u u;4ji31u04",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
+"literal"
+],
+[
+3,
+18,
+"zhuyin"
+]
+]
+},
+{
+"keys": "how1",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
+"literal"
+],
+[
+3,
+4,
+"zhuyin"
+]
+]
+},
+{
+"keys": "tj;4u,4ru m6u62jo4",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+18,
+"zhuyin"
+]
+]
+},
+{
+"keys": "tj;4u",
+"finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
 5,
-"literal"
+"zhuyin"
 ]
 ]
 },
 {
-"keys": "clos",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-4,
-"literal"
-]
-]
-},
-{
-"keys": "rul4",
+"keys": "ru;3",
 "finishing": true,
-"previous": null,
+"previous": "zhuyin",
 "segments": [
 [
 0,
@@ -5119,60 +4974,176 @@
 {
 "keys": "r",
 "finishing": false,
-"previous": null,
+"previous": "zhuyin",
 "segments": [
 [
 0,
 1,
-"literal"
-]
-]
-},
-{
-"keys": "jo4gp6ai7",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-9,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "jo4gp",
+"keys": "xu4g6xu.4su06j4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-5,
+15,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "9213",
+"keys": "xu4g6x",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "s845j/3try",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+7,
+"zhuyin"
+],
+[
+7,
+10,
 "literal"
 ]
 ]
 },
 {
-"keys": "921",
+"keys": "s",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
+1,
+"zhuyin"
+]
+]
+},
+{
+"keys": "t;6",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"zhuyin"
+]
+]
+},
+{
+"keys": "t;",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "cl3so4j945j3g.6",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+15,
+"zhuyin"
+]
+]
+},
+{
+"keys": "cl3so4j945",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+10,
+"zhuyin"
+]
+]
+},
+{
+"keys": "againbj/6gj4",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+5,
+"literal"
+],
+[
+5,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "aga",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
 3,
 "literal"
+]
+]
+},
+{
+"keys": "kalidiumq;65 ",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+8,
+"literal"
+],
+[
+8,
+13,
+"zhuyin"
+]
+]
+},
+{
+"keys": "kalidiumq;",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+8,
+"literal"
+],
+[
+8,
+10,
+"zhuyin"
 ]
 ]
 },
@@ -5201,50 +5172,50 @@
 ]
 },
 {
-"keys": "1u4x06wk42u42u45p4",
+"keys": "1u42o3wk41u,62k72u45p4",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-18,
+22,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "1u4x06w",
+"keys": "1u42o3wk41u,62k72u45",
 "finishing": false,
 "previous": null,
+"segments": [
+[
+0,
+20,
+"zhuyin"
+]
+]
+},
+{
+"keys": "cerograph",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+9,
+"literal"
+]
+]
+},
+{
+"keys": "cerogra",
+"finishing": false,
+"previous": "literal",
 "segments": [
 [
 0,
 7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vup xu/6",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vup ",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
-"zhuyin"
+"literal"
 ]
 ]
 },
@@ -5283,25 +5254,25 @@
 ]
 },
 {
-"keys": "h;61l3fu4wj3",
+"keys": "h; fu4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-12,
+6,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "h;61",
+"keys": "h;",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-4,
+2,
 "zhuyin"
 ]
 ]
@@ -5331,18 +5302,18 @@
 ]
 },
 {
-"keys": "g6g/ vm,6seem",
+"keys": "g6g/ ru6seem",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-9,
+8,
 "zhuyin"
 ],
 [
-9,
-13,
+8,
+12,
 "literal"
 ]
 ]
@@ -5360,67 +5331,116 @@
 ]
 },
 {
-"keys": "1l4xj04xu.6294sji4",
+"keys": "1l420 xu.6sj4",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-18,
+13,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "1l4xj04xu.6",
+"keys": "1l420 xu.6sj",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "mycjo ej su;7",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+2,
+"literal"
+],
+[
+2,
+13,
+"zhuyin"
+]
+]
+},
+{
+"keys": "mycjo ej su",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+2,
+"literal"
+],
+[
+2,
 11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "dk3x83",
-"finishing": false,
-"previous": "zhuyin",
+"keys": "postj83",
+"finishing": true,
+"previous": "literal",
 "segments": [
 [
 0,
-6,
+4,
+"literal"
+],
+[
+4,
+7,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "dk3x8",
+"keys": "postj",
 "finishing": false,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
+4,
+"literal"
+],
+[
+4,
 5,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "Shirt",
+"keys": "jaborandi5l4",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-5,
+9,
 "literal"
+],
+[
+9,
+12,
+"zhuyin"
 ]
 ]
 },
 {
-"keys": "Sh",
+"keys": "ja",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -5432,166 +5452,69 @@
 ]
 },
 {
-"keys": "from",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-4,
-"literal"
-]
-]
-},
-{
-"keys": "fro",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"literal"
-]
-]
-},
-{
-"keys": "allvup dj032l3",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-3,
-"literal"
-],
-[
-3,
-14,
-"zhuyin"
-]
-]
-},
-{
-"keys": "allvup dj032",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-3,
-"literal"
-],
-[
-3,
-12,
-"zhuyin"
-]
-]
-},
-{
-"keys": "back",
+"keys": "djo6",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
 4,
+"zhuyin"
+]
+]
+},
+{
+"keys": "d",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+1,
 "literal"
 ]
 ]
 },
 {
-"keys": "bac",
+"keys": "bp6",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
 3,
-"literal"
-]
-]
-},
-{
-"keys": "ul whiningly",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"zhuyin"
-],
-[
-3,
-12,
-"literal"
-]
-]
-},
-{
-"keys": "ul whin",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-3,
-"zhuyin"
-],
-[
-3,
-7,
-"literal"
-]
-]
-},
-{
-"keys": "wul6ru04",
-"finishing": true,
-"previous": "literal",
-"segments": [
-[
-0,
-8,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "wul6ru0",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "u.3ru8 into",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-7,
-"zhuyin"
-],
-[
-7,
-11,
-"literal"
-]
-]
-},
-{
-"keys": "u.3r",
+"keys": "bp",
 "finishing": false,
 "previous": null,
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "m,4rup4a8 jo6vu03",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+17,
+"zhuyin"
+]
+]
+},
+{
+"keys": "m,4r",
+"finishing": false,
+"previous": "literal",
 "segments": [
 [
 0,
@@ -5601,98 +5524,21 @@
 ]
 },
 {
-"keys": "ru.3u41;",
+"keys": "z; g4",
 "finishing": true,
-"previous": null,
+"previous": "literal",
 "segments": [
 [
 0,
-8,
+5,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "ru.3u4",
+"keys": "z",
 "finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-6,
-"zhuyin"
-]
-]
-},
-{
-"keys": "k4j04t6t/3into",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-10,
-"zhuyin"
-],
-[
-10,
-14,
-"literal"
-]
-]
-},
-{
-"keys": "k4j04t6",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "0 fm06dj/ ru0 e03bj41j4zj tj",
-"finishing": true,
-"previous": null,
-"segments": [
-[
-0,
-28,
-"zhuyin"
-]
-]
-},
-{
-"keys": "0 fm06dj/ ru0 e03bj41j4zj t",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-27,
-"zhuyin"
-]
-]
-},
-{
-"keys": "2j65k318 fu0",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-12,
-"zhuyin"
-]
-]
-},
-{
-"keys": "2",
-"finishing": false,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
@@ -5702,7 +5548,154 @@
 ]
 },
 {
-"keys": "aj4nk4b.4xo4",
+"keys": "intoz8 g/ ",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"literal"
+],
+[
+4,
+10,
+"zhuyin"
+]
+]
+},
+{
+"keys": "intoz8",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"literal"
+],
+[
+4,
+6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "1p3m,4xu4bp4",
+"finishing": true,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+12,
+"zhuyin"
+]
+]
+},
+{
+"keys": "1p3m,4",
+"finishing": false,
+"previous": "zhuyin",
+"segments": [
+[
+0,
+6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "pristanet/6ru041u04w94",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+8,
+"literal"
+],
+[
+8,
+22,
+"zhuyin"
+]
+]
+},
+{
+"keys": "pris",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "vm,6ru8",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+7,
+"zhuyin"
+]
+]
+},
+{
+"keys": "v",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+1,
+"literal"
+]
+]
+},
+{
+"keys": "Only",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "O",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+1,
+"literal"
+]
+]
+},
+{
+"keys": "aj4n xup6bl453b.6",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+17,
+"zhuyin"
+]
+]
+},
+{
+"keys": "aj4n xup6bl4",
 "finishing": false,
 "previous": "literal",
 "segments": [
@@ -5714,109 +5707,103 @@
 ]
 },
 {
-"keys": "aj4nk4b.4x",
+"keys": "xu.61; c96ek4wwwzp3h93cj84",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+13,
+"zhuyin"
+],
+[
+13,
+16,
+"literal"
+],
+[
+16,
+26,
+"zhuyin"
+]
+]
+},
+{
+"keys": "xu.61; c96ek4wwwzp3h93c",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+13,
+"zhuyin"
+],
+[
+13,
+16,
+"literal"
+],
+[
+16,
+23,
+"zhuyin"
+]
+]
+},
+{
+"keys": "life",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"literal"
+]
+]
+},
+{
+"keys": "li",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-10,
-"zhuyin"
+2,
+"literal"
 ]
 ]
 },
 {
-"keys": "xu.6x03cj06ek4",
+"keys": "okcj8 g6ru0",
 "finishing": true,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
-14,
-"zhuyin"
-]
-]
-},
-{
-"keys": "xu.6x03c",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
+2,
+"literal"
+],
 [
-0,
-8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "vu su.6rul3",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
+2,
 11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "vu",
+"keys": "okcj8 g6r",
 "finishing": false,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
 2,
-"zhuyin"
-]
-]
-},
-{
-"keys": "next",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
 "literal"
-]
-]
-},
-{
-"keys": "nex",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
+],
 [
-0,
-3,
-"literal"
-]
-]
-},
-{
-"keys": "cj86",
-"finishing": true,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-4,
-"zhuyin"
-]
-]
-},
-{
-"keys": "cj8",
-"finishing": false,
-"previous": "zhuyin",
-"segments": [
-[
-0,
-3,
+2,
+9,
 "zhuyin"
 ]
 ]
@@ -5846,19 +5833,19 @@
 ]
 },
 {
-"keys": "vup4u;3jo6u",
+"keys": "vup4jo65/4",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-11,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "vup4u;",
+"keys": "vup4jo",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -5870,13 +5857,13 @@
 ]
 },
 {
-"keys": "gjo3zo4xu,4",
+"keys": "gjo3xu4m/4",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-11,
+10,
 "zhuyin"
 ]
 ]
@@ -5918,50 +5905,50 @@
 ]
 },
 {
-"keys": "y04",
+"keys": "y.3n ",
 "finishing": false,
 "previous": null,
 "segments": [
 [
 0,
-3,
+5,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "y",
+"keys": "y.",
 "finishing": false,
 "previous": null,
-"segments": [
-[
-0,
-1,
-"literal"
-]
-]
-},
-{
-"keys": "xul3j;4",
-"finishing": false,
-"previous": "literal",
-"segments": [
-[
-0,
-7,
-"zhuyin"
-]
-]
-},
-{
-"keys": "xu",
-"finishing": false,
-"previous": "literal",
 "segments": [
 [
 0,
 2,
 "zhuyin"
+]
+]
+},
+{
+"keys": "xul3",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+4,
+"zhuyin"
+]
+]
+},
+{
+"keys": "x",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+1,
+"literal"
 ]
 ]
 },
@@ -5990,54 +5977,54 @@
 ]
 },
 {
-"keys": "rup a83w04buy",
+"keys": "rup w06vu/4ej/ g6buy",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-10,
+17,
 "zhuyin"
 ],
 [
-10,
-13,
+17,
+20,
 "literal"
 ]
 ]
 },
 {
-"keys": "rup a83w",
+"keys": "rup w06vu/4ej/ ",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-8,
+15,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "j6vm rup3",
+"keys": "j6dk3s94ck6rup gj35j3u4",
 "finishing": true,
 "previous": "literal",
 "segments": [
 [
 0,
-9,
+23,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "j6vm ",
+"keys": "j6dk3s94ck",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
-5,
+10,
 "zhuyin"
 ]
 ]
@@ -6067,7 +6054,7 @@
 ]
 },
 {
-"keys": "tellu/3gp zp4",
+"keys": "tellu/ rmp4gp ",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -6078,13 +6065,13 @@
 ],
 [
 4,
-13,
+14,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "tellu/3gp z",
+"keys": "tellu/ rmp4",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -6101,18 +6088,18 @@
 ]
 },
 {
-"keys": "g/ tj page",
+"keys": "g/ 56page",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-6,
+5,
 "zhuyin"
 ],
 [
-6,
-10,
+5,
+9,
 "literal"
 ]
 ]
@@ -6164,7 +6151,7 @@
 ]
 },
 {
-"keys": "webm06tj;4vu/4",
+"keys": "webm06ej/",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -6175,13 +6162,13 @@
 ],
 [
 3,
-14,
+9,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "webm06tj",
+"keys": "webm06ej",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -6193,23 +6180,6 @@
 [
 3,
 8,
-"zhuyin"
-]
-]
-},
-{
-"keys": "heryk6u.3",
-"finishing": false,
-"previous": null,
-"segments": [
-[
-0,
-3,
-"literal"
-],
-[
-3,
-9,
 "zhuyin"
 ]
 ]
@@ -6232,19 +6202,31 @@
 ]
 },
 {
-"keys": "rm04m/3wu0 c.4fu;6",
+"keys": "her",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+3,
+"literal"
+]
+]
+},
+{
+"keys": "rm0 vu,3wu0 eji6fu;3w0",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-18,
+22,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "rm04m/3wu0 c",
+"keys": "rm0 vu,3wu0 ",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
@@ -6304,55 +6286,55 @@
 ]
 },
 {
-"keys": "ru41l3cj4",
+"keys": "ru6jo61l3ck6",
 "finishing": true,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-9,
+12,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "ru41l3",
+"keys": "ru6jo61l3ck",
 "finishing": false,
 "previous": "zhuyin",
 "segments": [
 [
 0,
-6,
+11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "json",
+"keys": "zp 5j/ ej42u/4t/61p3",
 "finishing": true,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
-4,
-"literal"
+20,
+"zhuyin"
 ]
 ]
 },
 {
-"keys": "jso",
+"keys": "zp 5j/ e",
 "finishing": false,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
-3,
-"literal"
+8,
+"zhuyin"
 ]
 ]
 },
 {
-"keys": "50.7",
+"keys": "59.3",
 "finishing": true,
 "previous": null,
 "segments": [
@@ -6376,9 +6358,9 @@
 ]
 },
 {
-"keys": "untilyl32k7u,3wu,32. cjo4",
-"finishing": false,
-"previous": "zhuyin",
+"keys": "pointu,31j6",
+"finishing": true,
+"previous": "literal",
 "segments": [
 [
 0,
@@ -6387,15 +6369,15 @@
 ],
 [
 5,
-25,
+11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "untilyl32k7u,3",
+"keys": "pointu,",
 "finishing": false,
-"previous": "zhuyin",
+"previous": "literal",
 "segments": [
 [
 0,
@@ -6404,7 +6386,7 @@
 ],
 [
 5,
-14,
+7,
 "zhuyin"
 ]
 ]
@@ -6434,19 +6416,19 @@
 ]
 },
 {
-"keys": "xup6u4ru,6",
+"keys": "xup6vu04w;6",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-10,
+11,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "xup6u4r",
+"keys": "xup6vu0",
 "finishing": false,
 "previous": null,
 "segments": [
@@ -6458,18 +6440,18 @@
 ]
 },
 {
-"keys": "184184yl4t/6he",
+"keys": "184184yl4he",
 "finishing": true,
 "previous": null,
 "segments": [
 [
 0,
-12,
+9,
 "zhuyin"
 ],
 [
-12,
-14,
+9,
+11,
 "literal"
 ]
 ]
@@ -6511,7 +6493,7 @@
 ]
 },
 {
-"keys": "systemvu/62j/4",
+"keys": "systemvu/6",
 "finishing": true,
 "previous": "literal",
 "segments": [
@@ -6522,25 +6504,73 @@
 ],
 [
 6,
-14,
+10,
 "zhuyin"
 ]
 ]
 },
 {
-"keys": "systemvu/62",
+"keys": "s",
 "finishing": false,
 "previous": "literal",
 "segments": [
 [
 0,
+1,
+"literal"
+]
+]
+},
+{
+"keys": "gk6w.7",
+"finishing": true,
+"previous": null,
+"segments": [
+[
+0,
 6,
+"zhuyin"
+]
+]
+},
+{
+"keys": "gk",
+"finishing": false,
+"previous": null,
+"segments": [
+[
+0,
+2,
+"zhuyin"
+]
+]
+},
+{
+"keys": "ownwu/6m/4",
+"finishing": true,
+"previous": "literal",
+"segments": [
+[
+0,
+3,
 "literal"
 ],
 [
-6,
-11,
+3,
+10,
 "zhuyin"
+]
+]
+},
+{
+"keys": "ow",
+"finishing": false,
+"previous": "literal",
+"segments": [
+[
+0,
+2,
+"literal"
 ]
 ]
 }

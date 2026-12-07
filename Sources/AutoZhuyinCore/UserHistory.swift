@@ -62,12 +62,17 @@ public final class UserHistory {
 
     /// Everything still learned, most recently picked first.
     public var learned: [Learned] {
-        data.flatMap { reading, phrases in
-            phrases.compactMap { phrase, v -> (Learned, Int)? in
+        var rows: [(learned: Learned, used: Int)] = []
+        for (reading, phrases) in data {
+            for (phrase, v) in phrases {
                 let c = count(v)
-                return c >= UserHistory.minCount ? (Learned(reading: reading, phrase: phrase, count: c), v[1]) : nil
+                if c >= UserHistory.minCount {
+                    rows.append((Learned(reading: reading, phrase: phrase, count: c), v[1]))
+                }
             }
-        }.sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.phrase < $1.0.phrase }.map(\.0)
+        }
+        rows.sort { a, b in a.used != b.used ? a.used > b.used : a.learned.phrase < b.learned.phrase }
+        return rows.map { $0.learned }
     }
 
     /// Forgets one learned phrase.

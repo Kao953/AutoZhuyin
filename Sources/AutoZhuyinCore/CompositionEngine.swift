@@ -145,13 +145,14 @@ public final class CompositionEngine {
 
     /// Chinese or English, from the last letter or character of `text` (spaces and ASCII
     /// punctuation skipped); nil at the start of a line or after anything else.
+    /// CJK ideographs, CJK punctuation, Bopomofo, full-width forms.
+    static let chineseRanges: [ClosedRange<UInt32>] = [0x3400...0x9FFF, 0xF900...0xFAFF, 0x20000...0x3FFFF,
+                                                       0x3000...0x303F, 0x3100...0x312F, 0xFF00...0xFFEF]
+
     static func mode(endingText text: String) -> InputMode? {
         for ch in text.reversed() {
             guard let v = ch.unicodeScalars.first?.value else { continue }
-            if (0x3400...0x9FFF).contains(v) || (0xF900...0xFAFF).contains(v) || (0x20000...0x3FFFF).contains(v)
-                || (0x3000...0x303F).contains(v) || (0x3100...0x312F).contains(v) || (0xFF00...0xFFEF).contains(v) {
-                return .zhuyin
-            }
+            if CompositionEngine.chineseRanges.contains(where: { $0.contains(v) }) { return .zhuyin }
             if ch.isASCII && (ch.isLetter || ch.isNumber) { return .literal }
             if ch.isASCII || ch.isWhitespace { continue }
             return nil

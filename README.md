@@ -329,6 +329,8 @@ python3 training/make_parity.py         # 權重或特徵改了之後都要重�
 
 `Resources/lexicon.txt` 由小麥注音的原始資料轉換而來，後面再接上手寫的入門詞庫 `Resources/lexicon-seed.txt`。轉換程式 `scripts/convert-mcbopomofo.py` 只讀取資料檔，不執行小麥注音的程式碼：分數依語料詞頻計算，一字多音的字依讀音常見程度分配權重。
 
+另外有一層專有名詞 `Resources/lexicon-proper.txt`：台灣品牌名稱取自 name-suggestion-index（BSD 3-Clause），讀音由 `scripts/build-proper-nouns.py` 依現有詞庫推導（先取最長的已知子詞讀音，銀行才會是 ㄧㄣˊ-ㄏㄤˊ），分數一律 -6.0，讓品牌進得了候選前段、但不搶一般詞的首選。轉換時會合併進 `lexicon.txt`，同詞同讀音取分數高者。更新品牌層：先 `scripts/import-mcbopomofo.sh`，再 `scripts/import-proper-nouns.sh`，最後再跑一次 `scripts/import-mcbopomofo.sh` 合併。
+
 更新到小麥注音最新資料（要在 Mac 上執行）：
 
 ```bash

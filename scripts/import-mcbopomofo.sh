@@ -15,5 +15,5 @@ else
     git -C "$SRC" sparse-checkout set Source/Data
 fi
 
-python3 -I scripts/convert-mcbopomofo.py "$SRC/Source/Data" Resources/lexicon-seed.txt Resources/lexicon.txt
+python3 -I scripts/convert-mcbopomofo.py "$SRC/Source/Data" Resources/lexicon-seed.txt Resources/lexicon.txt Resources/lexicon-proper.txt
 echo "Rebuild with scripts/install.sh"
